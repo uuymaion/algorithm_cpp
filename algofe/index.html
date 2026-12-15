@@ -46,6 +46,8 @@ p{margin:8px 0}
 .pill.acc{color:var(--acc);border-color:#2e3d63}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+#v-syntax .grid2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+#v-syntax pre.io{overflow-x:auto;white-space:pre;font-size:12.5px}
 .ovcard{cursor:pointer;transition:border-color .15s,transform .15s}
 .ovcard:hover{border-color:var(--line2);transform:translateY(-2px)}
 .ovcard h3{margin:4px 0 6px;display:flex;gap:10px;align-items:center}
@@ -192,6 +194,7 @@ main{min-width:0}
     <li><a href="#prob-h" data-v="prob-h"><span class="letter">H</span>Quarantine Policy<span class="tag">模擬</span></a></li>
     <li class="navsep"></li>
     <li><a href="#cheatsheet" data-v="cheatsheet"><span class="letter">⌘</span>考前速查表<span class="tag"></span></a></li>
+    <li><a href="#syntax" data-v="syntax"><span class="letter">{}</span>C++ 語法區<span class="tag">tuple · struct</span></a></li>
     <li><a href="../algome1/"><span class="letter">→</span>Midterm 1 教學<span class="tag"></span></a></li>
     <li><a href="../algome2/"><span class="letter">→</span>Midterm 2 教學<span class="tag"></span></a></li>
     <li><a href="../lecture/"><span class="letter">→</span>演算法互動講義<span class="tag"></span></a></li>
@@ -211,7 +214,7 @@ main{min-width:0}
     <ul class="clean">
       <li><b>A、C、D、F、H</b>：範例全對。F（Oil Pipeline）原本井數為偶數時會錯，你後來修好了，另外用 500 組隨機測資驗證過</li>
       <li><b>B、E</b>：還沒寫完，原樣保留。這兩題你在 Midterm 2 G、Midterm 1 A 已經寫過一樣的題目，頁面上有連結可以對照</li>
-      <li><b>G</b>：還沒寫，參考解預設收起來</li>
+      <li><b>G</b>：已 AC。中間 WA 了 3 次，問題出在「平手時比哪一種距離」，除錯紀錄放在 G 題的「解法拆解」</li>
     </ul>
   </div>
 
@@ -564,7 +567,7 @@ y = 1 2 10 20 2 27      10 27     2 27 ✓</div>
 
 <!-- ============ G ============ -->
 <section class="view" id="v-prob-g">
-  <span class="pill acc">algofe G</span><span class="pill">Prim 演算法變形</span><span class="pill warn">還沒寫 · 參考解已收起</span><a class="pill pdf" href="algofe_g_Propagation_Route.pdf" target="_blank" rel="noopener">📄 題目 PDF</a>
+  <span class="pill acc">algofe G</span><span class="pill">Prim 演算法變形</span><span class="pill ok">已 AC · 經過 3 次 WA</span><a class="pill pdf" href="algofe_g_Propagation_Route.pdf" target="_blank" rel="noopener">📄 題目 PDF</a>
   <h1>Propagation Route（疫情傳播路線）</h1>
   <p class="sub">每天感染一個城市：跟已感染城市之間「移動頻率最高」的先被感染，同頻率時「距離最近」的先</p>
   <div class="tabs" data-for="g"></div>
@@ -574,7 +577,7 @@ y = 1 2 10 20 2 27      10 27     2 27 ✓</div>
       <li>多筆測資：<code>n m city</code>，接 m 行 <code>x y dis freq</code>，<code>0 0 0</code> 結束</li>
       <li>雙向道路，每條路有<b>距離 dis</b> 和<b>移動頻率 freq</b></li>
       <li>從 city 開始；每天在「還沒感染、而且有路連到已感染城市」的城市中，選<b>頻率最高</b>的；頻率一樣選<b>距離最短</b>的</li>
-      <li>題目保證任兩條路的 (dis, freq) 不會完全相同 → 不會有平手</li>
+      <li>題目保證任兩組相鄰城市的 (距離, freq) 不會完全相同 → 只要比「同一條路」的 freq 和 dis，就不會有平手</li>
       <li>n ≤ 200、m ≤ 20000</li>
     </ul>
     <div class="iogrid">
@@ -628,12 +631,33 @@ y = 1 2 10 20 2 27      10 27     2 27 ✓</div>
     </ol>
     <div class="note">每輪掃 n 個城市挑最好的 O(n)，共 n 輪 → O(n²)；更新鄰居總共 O(m)。如果 n 很大，可以改成 priority_queue，O(m log m)</div>
     <div class="note warn">「比較兩條路」要寫成：<code>f1 &gt; f2 || (f1 == f2 &amp;&amp; d1 &lt; d2)</code>。先比 freq（大的好），一樣才比 dis（小的好）</div>
+
+    <h2 style="margin-top:28px">除錯紀錄：3 次 WA 才 AC</h2>
+    <p>兩個範例都過了，交上去卻 WA。問題出在題目這句：「freq 一樣時，選<b>離已感染城市最近</b>的」。題目前面又把「距離」定義成最短路線的長度，所以「最近」可以有好幾種解讀，而範例剛好分不出來</p>
+    <table class="t">
+      <tr><th>版本</th><th>平手時比什麼</th><th>結果</th><th>錯在哪</th></tr>
+      <tr><td>第 1、2 版</td><td>到<b>所有</b>已感染城市的最短距離（Floyd）</td><td class="no">WA</td><td>freq 取 A 那條路，距離卻可能取 B 的，兩個值來自不同的路</td></tr>
+      <tr><td>第 3 版</td><td>那條路兩端的最短距離（Floyd）</td><td class="no">WA</td><td>freq 和距離已經是同一條路了，但距離可以繞路，不是路本身的長度</td></tr>
+      <tr class="found"><td>AC 版</td><td>那條路本身的 dis</td><td class="yes">AC</td><td>把 Floyd 整段刪掉就好，就是最標準的 Prim</td></tr>
+    </table>
+    <div class="note ok"><b>線索其實在題目裡</b>：「任兩組相鄰城市，距離或 freq 至少有一個不同」。這句是在保證每一條路的 (freq, dis) 都不一樣，比較的單位是<b>一條路</b>。用路本身的 dis 來比，這句保證才有意義</div>
+
+    <h3>互動比較：同一張圖，三種解讀跑出三種答案</h3>
+    <p style="color:var(--dim);font-size:13px">這張圖是用程式隨機找的：三種解讀每一步最後都分得出勝負，但感染順序都不一樣。範例 1、2 就是剛好碰不到這種情況，所以才會範例全對卻 WA</p>
+    <div class="ctrl"><button class="b" data-wm="1">第 1、2 版</button><button class="b" data-wm="2">第 3 版</button><button class="b" data-wm="3">AC 版</button><span style="width:12px"></span><button class="b pri" id="wa-step">下一天</button><button class="b" id="wa-play">▶ 自動播放</button><button class="b" id="wa-reset">重設</button></div>
+    <div class="ringbox">
+      <div><svg id="wa-svg" viewBox="0 0 360 360" style="width:100%;max-width:380px"></svg></div>
+      <div>
+        <p id="wa-rule" style="margin-top:0;font-size:14px"></p>
+        <table class="t" id="wa-cand"></table>
+        <h3>輸出</h3><pre class="io" id="wa-out" style="margin:0"></pre>
+        <p id="wa-msg" style="color:var(--dim);font-size:13px;min-height:40px"></p>
+        <table class="t" id="wa-all"></table>
+      </div>
+    </div>
+    <div class="legend"><span>輸入：<code>5 6 1</code>，起點是城市 1</span><span>邊上的標籤是 (dis, freq)</span></div>
   </div>
-  <div class="pane" data-p="g-4">
-    <h2>參考解 <span class="pill warn">我寫的，不是你的</span></h2>
-    <p style="color:var(--dim)">這題你還沒寫，建議先看「解法拆解」和互動演示，自己寫完再點開對照。參考解用兩組範例測過，輸出正確</p>
-    <details class="spoil"><summary>我寫完了／我想看參考解（點開）</summary><div class="codewrap" data-code="G" style="margin-top:12px"></div></details>
-  </div>
+  <div class="pane" data-p="g-4"><h2>你的程式碼 <span class="pill">algofe_g.cpp</span></h2><div class="codewrap" data-code="G"></div></div>
   <div class="pane" data-p="g-5"><h2>小測驗</h2><div data-quiz="G"></div></div>
 </section>
 
@@ -748,6 +772,71 @@ for (auto v : y) s += abs(v - w);</pre></div>
       <li>比較時打錯變數：F 原本把 <code>twof</code> 打成 <code>two</code>，編譯會過但答案錯，最難抓</li>
       <li>0 也是偶數（D）</li>
     </ul></div>
+  </div>
+</section>
+
+<!-- ============ SYNTAX ============ -->
+<section class="view" id="v-syntax">
+  <h1>C++ 語法區</h1>
+  <p class="sub">寫 G 題時問過的語法整理在這裡，每個都附例子</p>
+  <div class="grid2">
+    <div class="card"><h3>tuple：pair 的加長版</h3><pre class="io">#include &lt;tuple&gt;
+tuple&lt;int,int,int&gt; t = {2, 3, 8};
+
+get&lt;0&gt;(t);              // 2，編號從 0 開始
+get&lt;2&gt;(t) = 10;         // 改值，t 變 (2, 3, 10)
+
+auto [to, d, f] = t;     // C++17 一次拆開（複本）
+auto&amp; [a, b, c] = t;    // 加 &amp; 才能改到 t
+
+int x, y, z;
+tie(x, y, z) = t;        // 拆進已宣告的變數
+tie(x, ignore, z) = t;   // 不要的用 ignore 跳過</pre>
+      <ul class="clean"><li><code>get&lt;&gt;</code> 裡只能放固定數字，不能放變數</li><li><code>auto [ ]</code> 編譯要加 <code>-std=c++17</code></li></ul></div>
+    <div class="card"><h3>struct：自己取欄位名字</h3><pre class="io">struct Edge {
+    int to, dis, freq;
+};
+Edge e = {2, 3, 8};
+cout &lt;&lt; e.freq;          // 8，用名字取值
+
+vector&lt;Edge&gt; edges;
+edges.push_back({1, 5, 2});</pre>
+      <ul class="clean"><li>欄位多的時候比 pair、tuple 好讀</li><li>不會自動比大小，要自己寫比較規則</li></ul></div>
+    <div class="card"><h3>pair / tuple 可以直接比大小</h3><pre class="io">tuple&lt;int,int&gt; a = {7, 4};
+tuple&lt;int,int&gt; b = {7, 2};
+a &lt; b;   // false：第一個一樣，再比第二個 4 &gt; 2</pre>
+      <div class="note warn">G 題 freq 要大的贏、dis 要小的贏，方向相反。直接比 <code>{freq, dis}</code> 會讓 dis 也變成大的贏。可以存成 <code>{-freq, dis}</code>，或像 AC 版一樣自己寫 <code>f1 &gt; f2 || (f1 == f2 &amp;&amp; d1 &lt; d2)</code></div></div>
+    <div class="card"><h3>vector：clear 和 assign</h3><pre class="io">order.clear();               // 變成空的，大小 0
+a.assign(5, 0);              // 換成 5 個 0
+
+vector&lt;vector&lt;int&gt;&gt; g;
+g.assign(4, vector&lt;int&gt;(4, 0));  // 4×4 全 0</pre>
+      <table class="t"><tr><th></th><th>clear()</th><th>assign(...)</th></tr><tr><td>結果</td><td>空的</td><td>指定大小、填好值</td></tr><tr><td>清完能用 g[i][j]</td><td class="no">不行</td><td class="yes">可以</td></tr></table>
+      <ul class="clean"><li>多組測資：每組開始前都要重設，不然上一組的資料會混進來</li><li>一般陣列沒有 clear，要用迴圈或 <code>memset</code></li></ul></div>
+    <div class="card"><h3>鄰接串列 vector&lt;vector&lt;tuple&gt;&gt;</h3><pre class="io">vector&lt;vector&lt;tuple&lt;int,int,int&gt;&gt;&gt; adj;
+adj.assign(n + 1, {});               // n+1 個空清單
+
+adj[x].push_back({y, dis, freq});    // 雙向道路
+adj[y].push_back({x, dis, freq});    // 兩邊都要加
+
+for (auto [to, d, f] : adj[u]) {     // 頭是 u，尾是 to
+}</pre>
+      <ul class="clean"><li>最外層編號 = 頭（從哪出發），tuple 第 0 個 = 尾（連到哪）</li><li>跟二維表格比：列出「u 連到誰」比較快，城市很多時只能用這種</li></ul></div>
+    <div class="card"><h3>{} 大括號初始化</h3><pre class="io">pair&lt;int,int&gt; p = {2, 5};
+a.push_back({2, 5});          // 不用 make_pair
+return {1, 9};                // 回傳型別已知就能用
+int x{};                      // 空的 {} = 預設值 0
+
+auto t = {2, 3, 8};           // 錯！變成 initializer_list
+auto t = make_tuple(2, 3, 8); // 要 tuple 這樣寫</pre>
+      <div class="note warn"><code>()</code> 和 <code>{}</code> 對 vector 意思不同<br><code>vector&lt;int&gt; a(5);</code> → 5 個 0<br><code>vector&lt;int&gt; b{5};</code> → 只有一個 5<br><code>vector&lt;int&gt; c(3, 7);</code> → 7 7 7<br><code>vector&lt;int&gt; d{3, 7};</code> → 3 7</div></div>
+    <div class="card"><h3>INF：代表「到不了」</h3><pre class="io">const int INF = 1e9;   // 10 億
+
+int nearV = INF;       // 找最小值，起點設成 INF
+if (d &lt; nearV) nearV = d;
+
+if (a &lt; INF &amp;&amp; b &lt; INF &amp;&amp; a + b &lt; c) ...  // 先檢查再加</pre>
+      <ul class="clean"><li>要夠大：比任何真實距離都大</li><li>又不能太大：int 最大約 21 億，太大一加就溢位變負數</li></ul></div>
   </div>
 </section>
 
@@ -992,49 +1081,68 @@ signed main(){
     }
     return 0;
 }</script>
-<script type="text/plain" id="src-G">#include <iostream>
-#include <vector>
-#include <tuple>
+<script type="text/plain" id="src-G">#include <bits/stdc++.h>
 using namespace std;
 
-int main(){
+const int INF = 1e9;
+const int N = 200;
+vector<vector<int>> freq, dist;
+vector<bool> infected;
+vector<int> order;
+
+int main() {
     int n, m, city;
-    while(cin >> n >> m >> city && (n || m || city)){
-        // adj[u] = (v, dis, freq)
-        vector<vector<tuple<int,int,int>>> adj(n + 1);
-        for(int i = 0; i < m; i++){
+    while (cin >> n >> m >> city) {
+        if (n == 0 && m == 0 && city == 0) break;
+
+        freq.assign(N + 1, vector<int>(N + 1, 0)); 
+        dist.assign(N + 1, vector<int>(N + 1, INF));
+        infected.assign(N + 1, false);
+        order.clear();
+        vector<bool> exist(N + 1, false);
+        exist[city] = true;
+
+        for (int i = 0; i < m; i++) {
             int x, y, d, f;
             cin >> x >> y >> d >> f;
-            adj[x].push_back({y, d, f});
-            adj[y].push_back({x, d, f});
+            freq[x][y] = freq[y][x] = f;
+            dist[x][y] = dist[y][x] = d;
+            exist[x] = exist[y] = true;
         }
-        // 每個還沒感染的城市，記住「連到已感染城市」最好的那條路
-        const int NONE = -1;
-        vector<int> bestF(n + 1, NONE), bestD(n + 1, 0);
-        vector<bool> infected(n + 1, false);
-        auto relax = [&](int u){                 // u 剛被感染，更新它的鄰居
-            for(auto [v, d, f] : adj[u]){
-                if(infected[v]) continue;
-                if(f > bestF[v] || (f == bestF[v] && d < bestD[v])){
-                    bestF[v] = f;
-                    bestD[v] = d;
+
+        infected[city] = true;
+        order.push_back(city);
+
+        vector<int> bestF(N + 1, 0), nearV(N + 1, INF);
+        for (int v = 1; v <= N; v++) {
+            if (freq[city][v] == 0) continue;
+            bestF[v] = freq[city][v];
+            nearV[v] = dist[city][v];
+        }
+
+
+        while (true) {
+            int pick = -1;
+            for (int v = 1; v <= N; v++) { 
+                if (!exist[v] || infected[v] || bestF[v] == 0) continue;
+                if (pick == -1 || bestF[v] > bestF[pick] || (bestF[v] == bestF[pick] && nearV[v] < nearV[pick]))
+                    pick = v;
+            }
+            if (pick == -1) break;
+            infected[pick] = true;
+            order.push_back(pick);
+            for (int v = 1; v <= N; v++) {
+                if (freq[pick][v] == 0) continue; 
+                if (freq[pick][v] > bestF[v] || (freq[pick][v] == bestF[v] && dist[pick][v] < nearV[v])) { 
+                    bestF[v] = freq[pick][v];
+                    nearV[v] = dist[pick][v];
                 }
             }
-        };
-        infected[city] = true;
-        cout << city;
-        relax(city);
-        while(true){
-            int pick = -1;                       // 頻率最高，同頻率取距離最短
-            for(int v = 1; v <= n; v++){
-                if(infected[v] || bestF[v] == NONE) continue;
-                if(pick == -1 || bestF[v] > bestF[pick] ||
-                   (bestF[v] == bestF[pick] && bestD[v] < bestD[pick])) pick = v;
-            }
-            if(pick == -1) break;                // 沒有能感染的城市了
-            infected[pick] = true;
-            cout << " " << pick;
-            relax(pick);
+        }
+
+        for (int i = 0; i < (int)order.size(); i++) {
+            if (i) cout << " ";
+            cout << order[i];
         }
         cout << "\n";
     }
@@ -1107,14 +1215,19 @@ F: [
  [47,"輸出位置和總長"],
 ],
 G: [
- [8,"讀 n m city，<code>0 0 0</code> 結束"],
- [10,16,"鄰接串列，每條邊存 (鄰居, dis, freq)，雙向都加"],
- [18,20,"每個城市記「目前連到已感染城市最好的那條路」的 freq 和 dis。<code>NONE</code> 代表還沒有路連到感染區"],
- [21,29,"<code>relax(u)</code>：u 剛被感染，看它的每條路，如果比鄰居目前記的更好就更新。<br>更好 = freq 比較大，或 freq 一樣但 dis 比較小。<br><br><code>auto [v, d, f]</code> 是 C++17 的結構化綁定，編譯要加 <code>-std=c++17</code>（新版 g++ 預設就是）"],
- [30,32,"起點感染、輸出、更新鄰居"],
- [33,39,"每天挑一個：所有還沒感染、而且有路連到感染區的城市裡，挑 best 最好的那個（O(n) 掃一遍）"],
- [40,"挑不到 → 剩下的城市都跟感染區不相連，結束"],
- [41,43,"感染它、輸出、用它的路更新鄰居"],
+ [1,"萬用標頭，vector、cout 都在裡面"],
+ [4,5,"<code>INF</code> 代表還沒有路。<code>N = 200</code> 是因為題目只保證編號 ≤ 200，沒保證一定是 1 到 n"],
+ [6,8,"<code>freq</code>、<code>dist</code> 存路，<code>infected</code> 記誰感染了，<code>order</code> 記感染順序"],
+ [12,13,"多組測資，<code>0 0 0</code> 結束"],
+ [15,20,"每組測資重設。<code>assign</code> 一行同時清空和設定大小；<code>exist</code> 記哪些編號真的有出現"],
+ [22,28,"讀路，雙向所以存兩次。<code>dist</code> 存的就是路本身的 dis。AC 版沒有 Floyd，所以它不會被改成最短距離"],
+ [30,31,"起點先感染"],
+ [33,38,"<code>bestF[v]</code>、<code>nearV[v]</code>：v 連到已感染城市「最好的那條路」的 freq 和 dis，先用起點的路算一次。沒有直接道路的跳過"],
+ [41,47,"每天掃一遍未感染城市，挑 freq 大的，平手再挑 dis 小的"],
+ [48,"挑不到 → 剩下的城市都連不到，結束"],
+ [49,50,"感染它、記進順序"],
+ [51,57,"只用新感染的 pick 更新鄰居，其他已感染城市之前就更新過了。<br><br><b>這裡是之前 WA 的關鍵</b>：freq 和 dis 要整組比、整組換，確保兩個值來自同一條路"],
+ [60,64,"輸出，數字之間用空白隔開"],
 ],
 H: [
  [7,8,"<code>#define int long long</code>；<code>arr</code> 用 vector，每架飛機用 assign 重設大小，比 VLA 標準"],
@@ -1164,6 +1277,8 @@ G:[
  {q:"這題的流程最像哪個演算法？",o:["Dijkstra","Prim","Kruskal","BFS"],a:1,w:"從一個點開始，每次挑連到目前集合最好的邊，把另一端加進來，就是 Prim"},
  {q:"範例 2 從城市 3 開始，第一天為什麼選 2 不選 4？",o:["2 比較小","兩條路 freq 都是 3，3→2 的 dis = 2 比 3→4 的 dis = 3 短","2 的 freq 比較高","隨機"],a:1,w:"先比 freq（大的優先），一樣再比 dis（小的優先）"},
  {q:"兩條路 (dis, freq) = (5, 6) 和 (1, 4)，哪條比較「好」？",o:["(5, 6)","(1, 4)","一樣","看城市編號"],a:0,w:"先比 freq，6 > 4，不用再看 dis"},
+ {q:"這題最後 AC 的版本，freq 平手時比的是哪個距離？",o:["到所有已感染城市的最短距離","那條路兩端的最短距離（Floyd）","那條路本身的 dis","城市編號"],a:2,w:"比較的單位是一條路，freq 和 dis 都要來自同一條路，而且 dis 就是讀進來的長度，不用 Floyd"},
+ {q:"第 1、2 版為什麼 WA？",o:["沒有存雙向","freq 和距離可能來自不同的已感染城市","INF 太小","輸出格式錯"],a:1,w:"bestF 取 A 那條路，nearV 卻可能取 B 的，兩個值湊在一起比就錯了"},
 ],
 H:[
  {q:"你程式裡的 left 變數，實際上是在判斷什麼？",o:["左邊那一行","上面那一列（i > 0）","右邊那一行","斜角"],a:1,w:"left = (i > 0)，i 是列，所以其實是「有沒有上一列」"},
@@ -1179,7 +1294,7 @@ function isPrimeN(v){ if(v<2) return false; if(v%2===0) return v===2; for(let i=
 function opts(sel, from, to, val){ const el=$(sel); el.innerHTML=""; for(let i=from;i<=to;i++){ const o=document.createElement("option"); o.value=i; o.textContent=i; if(i===val) o.selected=true; el.appendChild(o);} }
 
 /* ================= routing ================= */
-const VIEWS = ["overview","prob-a","prob-b","prob-c","prob-d","prob-e","prob-f","prob-g","prob-h","cheatsheet"];
+const VIEWS = ["overview","prob-a","prob-b","prob-c","prob-d","prob-e","prob-f","prob-g","prob-h","cheatsheet","syntax"];
 function route(){
   let h = (location.hash||"").slice(1); if(!VIEWS.includes(h)) h = "overview";
   $$(".view").forEach(v=>v.classList.toggle("on", v.id==="v-"+h));
@@ -1194,7 +1309,7 @@ $$(".tabs").forEach(t=>{
   const k = t.dataset.for;
   TABNAMES.forEach((name,i)=>{
     const b=document.createElement("button");
-    b.textContent = (k==="g" && i===3) ? "參考解" : name;
+    b.textContent = name;
     b.onclick=()=>{ t.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
       t.parentElement.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on", p.dataset.p===k+"-"+(i+1))); };
     t.appendChild(b);
@@ -1210,7 +1325,7 @@ const OV = [
  ["D","prob-d","Hello World!","取餘數 · 輸出格式","看 N % 7 決定印幾次","範例通過"],
  ["E","prob-e","Merge Sort","分治","同 Midterm 1 A，每次合併後印陣列","還沒寫完"],
  ["F","prob-f","Oil Pipeline","中位數","主管線放哪裡支管總長最短","範例通過"],
- ["G","prob-g","Propagation Route","Prim 變形","freq 最高、dis 最短的城市先感染","還沒寫"],
+ ["G","prob-g","Propagation Route","Prim 變形","freq 最高、dis 最短的城市先感染","AC"],
  ["H","prob-h","Quarantine Policy","二維陣列模擬","同 Midterm 2 A","範例通過"],
 ];
 $("#ovcards").innerHTML = OV.map(([L,id,t,tag,d,st])=>`<div class="card ovcard" onclick="location.hash='${id}'"><h3><span class="letter">${L}</span>${t}</h3><span class="pill">${tag}</span><span class="pill ${st==="範例通過"?"ok":"warn"}">${st}</span><p style="color:var(--dim);margin-top:8px">${d}</p></div>`).join("");
@@ -1628,6 +1743,66 @@ function circlePos(V, cx, cy, R){ const p=[null]; for(let i=1;i<=V;i++){ const a
   $("#pr-reset").onclick=()=>reset();
   $("#pr-s1").onclick=()=>reset(S1); $("#pr-s2").onclick=()=>reset(S2);
   reset(S1);
+})();
+
+/* ================= G: WA 比較 ================= */
+(function(){
+  const E=[[1,3,3,3],[2,5,5,3],[1,5,2,1],[3,4,8,3],[3,5,9,3],[4,5,4,1]], n=5, start=1, INF=1e9;
+  const F=[...Array(n+1)].map(()=>Array(n+1).fill(0)), R=[...Array(n+1)].map(()=>Array(n+1).fill(INF));
+  E.forEach(([x,y,d,f])=>{F[x][y]=F[y][x]=f; R[x][y]=R[y][x]=d;});
+  const D=R.map(r=>r.slice()); for(let i=1;i<=n;i++) D[i][i]=0;
+  for(let k=1;k<=n;k++) for(let i=1;i<=n;i++) for(let j=1;j<=n;j++) if(D[i][k]+D[k][j]<D[i][j]) D[i][j]=D[i][k]+D[k][j];
+  const RULE={1:"<b>第 1、2 版</b>：freq 取所有已感染城市中最大的路；距離另外取「到所有已感染城市」的最短距離",
+              2:"<b>第 3 版</b>：每座城市只看自己最好的那條路 u–v，距離用 u 到 v 的最短距離（可以繞路）",
+              3:"<b>AC 版</b>：每座城市只看自己最好的那條路 u–v，距離就是這條路本身的 dis"};
+  let mode=3, inf=[], timer=null, last=null;
+  function cands(){
+    const set=new Set(inf), out=[];
+    for(let v=1;v<=n;v++){
+      if(set.has(v)) continue;
+      let best=null;
+      inf.forEach(u=>{ if(!F[u][v]) return; const d = mode===3?R[u][v]:D[u][v];
+        if(!best || F[u][v]>best.f || (F[u][v]===best.f && d<best.d)) best={v,u,f:F[u][v],d}; });
+      if(!best) continue;
+      if(mode===1){ let w=inf[0]; inf.forEach(u=>{ if(D[u][v]<D[w][v]) w=u; }); best.d=D[w][v]; best.w=w; }
+      out.push(best);
+    }
+    return out.sort((a,b)=> b.f-a.f || a.d-b.d);
+  }
+  function runAll(m){ const save=[mode,inf]; mode=m; inf=[start]; while(true){ const C=cands(); if(!C.length) break; inf.push(C[0].v);} const r=inf.join(" "); [mode,inf]=save; return r; }
+  function draw(msg){
+    const P=circlePos(n,180,180,125), set=new Set(inf), C=cands();
+    let s="";
+    E.forEach(([x,y,d,f])=>{
+      const cand=C.some(c=>(c.u===x&&c.v===y)||(c.u===y&&c.v===x)), pk=last&&((last.u===x&&last.v===y)||(last.u===y&&last.v===x));
+      const col=pk?"#7dcfff":(cand?"#e0af68":(set.has(x)&&set.has(y)?"#6a2c3a":"#343c4f"));
+      s+=`<line x1="${P[x][0]}" y1="${P[x][1]}" x2="${P[y][0]}" y2="${P[y][1]}" stroke="${col}" stroke-width="${cand||pk?3:2}"/>`;
+      const mx=(P[x][0]+P[y][0])/2, my=(P[x][1]+P[y][1])/2;
+      s+=`<rect x="${mx-22}" y="${my-9}" width="44" height="17" rx="4" fill="#0d0f14"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="${cand||pk?col:"#8b93a7"}">(${d},${f})</text>`;
+    });
+    for(let i=1;i<=n;i++){
+      const on=set.has(i), pk=last&&last.v===i, ord=inf.indexOf(i);
+      s+=`<circle cx="${P[i][0]}" cy="${P[i][1]}" r="20" fill="${pk?"#2c3d66":(on?"#4a1d2a":"#161a24")}" stroke="${pk?"#7dcfff":(on?"#f7768e":"#343c4f")}" stroke-width="2"/><text x="${P[i][0]}" y="${P[i][1]+5}" text-anchor="middle" font-size="14" font-weight="600" fill="#dfe3ec">${i}</text>`;
+      if(ord>=0) s+=`<text x="${P[i][0]}" y="${P[i][1]-26}" text-anchor="middle" font-size="10" fill="#f7768e">第${ord}天</text>`;
+    }
+    $("#wa-svg").innerHTML=s;
+    $("#wa-rule").innerHTML=RULE[mode];
+    const dname = mode===1?"到已感染城市最短距離":(mode===2?"這條路兩端最短距離":"這條路的 dis");
+    $("#wa-cand").innerHTML=`<tr><th>城市</th><th>freq 用的路</th><th>freq ↓</th><th>${dname} ↑</th></tr>`+(C.length?C.map((c,i)=>`<tr class="${i===0?"found":""}"><td class="mono">${c.v}</td><td class="mono">${c.u}–${c.v}</td><td class="mono">${c.f}</td><td class="mono">${c.d}${mode===1&&c.d!==D[c.u][c.v]?` <span style="color:var(--bad);font-size:12px">（來自城市 ${c.w}，不是 ${c.u}）</span>`:""}${mode===2&&c.d!==R[c.u][c.v]?` <span style="color:var(--bad);font-size:12px">（繞路，路本身是 ${R[c.u][c.v]}）</span>`:""}</td></tr>`).join(""):`<tr><td colspan="4" style="color:var(--faint)">沒有候選，跑完了</td></tr>`);
+    $("#wa-out").textContent=inf.join(" ");
+    $("#wa-msg").innerHTML=msg||"";
+    $("#wa-all").innerHTML=`<tr><th>版本</th><th>最後輸出</th><th>結果</th></tr>`+[1,2,3].map(m=>`<tr${m===mode?' style="font-weight:600;background:#151b2a"':''}><td>${["","第 1、2 版","第 3 版","AC 版"][m]}</td><td class="mono">${runAll(m)}</td><td class="${m===3?"yes":"no"}">${m===3?"AC":"WA"}</td></tr>`).join("");
+    $$("[data-wm]").forEach(b=>b.classList.toggle("pri", +b.dataset.wm===mode));
+  }
+  function reset(){ stop(); inf=[start]; last=null; draw("第 0 天：城市 1 是第一個感染的"); }
+  function step(){ const C=cands(); if(!C.length){ draw("跑完了"); return false; } last=C[0]; inf.push(last.v);
+    draw(`第 ${inf.length-1} 天：感染城市 <b>${last.v}</b>（freq ${last.f}${C.length>1&&C[1].f===last.f?`，跟城市 ${C[1].v} 平手，比距離 ${last.d} &lt; ${C[1].d}`:""}）`); return true; }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} $("#wa-play").textContent="▶ 自動播放"; }
+  $("#wa-step").onclick=()=>{ stop(); step(); };
+  $("#wa-play").onclick=()=>{ if(timer){stop();return;} if(!cands().length) reset(); $("#wa-play").textContent="⏸ 暫停"; timer=setInterval(()=>{ if(!step()) stop(); },1100); };
+  $("#wa-reset").onclick=reset;
+  $$("[data-wm]").forEach(b=>b.onclick=()=>{ mode=+b.dataset.wm; reset(); });
+  reset();
 })();
 
 route();
