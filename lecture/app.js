@@ -184,8 +184,8 @@ const App = {
     }).join('');
   },
   renderTabs() {
-    const items = [['home', '總覽', 'Overview'], ['syllabus', '課程', 'Syllabus'], ...this.chapters.map(c => [c.id, 'Ch ' + c.num, c.short]), ['cheat', '速查表', 'Complexity']];
-    $('#tabs').innerHTML = items.map(([id, t, s]) => `<button class="tab" role="tab" data-id="${id}"><span>${t}</span><small>${s}</small></button>`).join('');
+    const items = [['home', '總覽'], ['syllabus', '課程資訊'], ...this.chapters.map(c => [c.id, `${c.num}. ${c.short}`]), ['cheat', '速查表']];
+    $('#tabs').innerHTML = items.map(([id, t]) => `<button class="tab" role="tab" data-id="${id}">${t}</button>`).join('');
     $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) location.hash = b.dataset.id; });
   },
   route() {

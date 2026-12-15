@@ -136,7 +136,7 @@ g(n) ∈ o(f(n))  ⇔ 對「每一個」c > 0 都存在 N，使 n ≥ N 時 g(n)
 
 // ===== Chapter 2 =====
 App.add({
-  id: 'ch2', num: '2', short: 'Divide & Conquer', en: 'Divide-and-Conquer', title: 'Divide-and-Conquer 各個擊破',
+  id: 'ch2', num: '2', short: '各個擊破', en: 'Divide-and-Conquer', title: 'Divide-and-Conquer 各個擊破',
   sum: '把大問題切成同類型的小問題，遞迴解完再合併；由上而下 top-down',
   tags: ['二元搜尋', '合併排序', '快速排序', 'Strassen', '大整數乘法', '門檻值'],
   notes: [
