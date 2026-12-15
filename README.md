@@ -10,8 +10,11 @@
 | `algome2/` | [algome2 互動教學](https://uuymaion.github.io/algorithm_cpp/algome2/) | ✅ 已完成 |
 | `algofe/` | [algofe 互動教學](https://uuymaion.github.io/algorithm_cpp/algofe/) | ✅ 已完成 |
 | `algope1/`、`algope2/` | 不做網頁 | - |
+| `lecture/` | [演算法互動講義（Ch0 ~ Ch9、Ch X）](https://uuymaion.github.io/algorithm_cpp/lecture/) | ✅ 已完成 |
 
 每個網頁都有：題目重點、互動演示、解法拆解、程式碼逐行解說、小測驗
+
+`lecture/` 是課堂投影片整理成的講義網站：每章有重點整理、可以一步一步播的動畫（能輸入自己的資料）、複雜度速查、小測驗，以及連到上面各題網頁的「相關題目」
 
 ## 資料夾結構
 
@@ -22,6 +25,7 @@ algorithm_cpp/
 ├── algofe/      algofe_*.cpp、題目 PDF、index.html（互動教學網站）
 ├── algope1/     algope1_*.cpp
 ├── algope2/     algope2_*.cpp
+├── lecture/     演算法互動講義網站（index.html、style.css、app.js、viz-*.js、content.js）
 └── ppt/         課堂投影片 Chapter 0 ~ 5
 ```
 
