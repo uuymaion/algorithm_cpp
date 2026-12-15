@@ -83,8 +83,9 @@ textarea.b{background:#0b0d12;border:1px solid var(--line2);color:var(--text);bo
 .stat span{font-size:12px;color:var(--dim)}
 .yes{color:var(--ok)} .no{color:var(--bad)}
 /* code viewer */
-.codewrap{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px;align-items:start}
-.code{background:#0b0d12;border:1px solid var(--line);border-radius:10px;overflow:auto;font-family:var(--mono);font-size:14px;line-height:1.65;padding:8px 0;max-height:78vh}
+.codewrap{display:block}
+.codewrap .explain{display:none}
+.code{background:#0b0d12;border:1px solid var(--line);border-radius:10px;overflow:auto;font-family:var(--mono);font-size:15px;line-height:1.7;padding:8px 0;max-height:85vh}
 .code .ln{display:flex;cursor:pointer;padding:0 12px 0 0;white-space:pre}
 .code .ln:hover{background:#151a26}
 .code .ln.has .no{color:#6d7aa0}
@@ -1367,7 +1368,7 @@ function buildCode(key){
     const [s,e,t] = notes[idx];
     for(let i=s;i<=e;i++) codeEl.querySelector(`.ln[data-n="${i}"]`)?.classList.add("sel");
     ex.innerHTML = `<div class="lnr">第 ${s}${e!==s?" – "+e:""} 行　·　${idx+1} / ${notes.length}</div><div style="margin-top:8px">${t}</div>`;
-    cnt.textContent = `${idx+1} / ${notes.length}`;
+    cnt.textContent = `第 ${s}${e!==s?"–"+e:""} 行 · ${idx+1} / ${notes.length}`;
     const first = codeEl.querySelector(`.ln[data-n="${s}"]`);
     if(first){ const top = first.offsetTop - codeEl.offsetTop - 40; if(top < codeEl.scrollTop || top > codeEl.scrollTop + codeEl.clientHeight - 80) codeEl.scrollTo({top, behavior:"smooth"}); }
   }
