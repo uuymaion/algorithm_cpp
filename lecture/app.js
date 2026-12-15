@@ -167,82 +167,85 @@ function Quiz(el, qs) {
 }
 
 // ===== 主程式 =====
+const TAGS = { ch0: '入門', ch1: 'O / Θ', ch2: '分治', ch3: 'DP', ch4: '貪婪', ch5: '回溯', ch6: 'B&B', ch7: '排序', ch8: '搜尋', ch9: 'NP', chx: '網路流' };
 const App = {
   chapters: [], viz: {}, cheat: [],
   add(ch) { this.chapters.push(ch); },
   start() {
-    this.renderTabs(); this.countdown();
+    this.renderNav();
     addEventListener('hashchange', () => this.route());
     this.route();
   },
   countdown() {
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const evs = [['上機考試', '2026-12-16'], ['期末紙筆考試', '2026-12-23'], ['Algorithm Games', '2026-12-30']];
-    $('#countdown').innerHTML = evs.map(([n, d]) => {
+    return evs.map(([n, d]) => {
       const diff = Math.round((new Date(d + 'T00:00:00') - today) / 864e5);
-      return diff < 0 ? '' : `<span class="cd">${n} ${d.slice(5).replace('-', '/')} · <b>${diff === 0 ? '今天' : diff === 1 ? '明天' : diff + ' 天後'}</b></span>`;
+      return diff < 0 ? '' : `<span class="pill warn">${n} ${d.slice(5).replace('-', '/')} · <b>${diff === 0 ? '今天' : diff === 1 ? '明天' : diff + ' 天後'}</b></span>`;
     }).join('');
   },
-  renderTabs() {
-    const items = [['home', '總覽'], ['syllabus', '課程資訊'], ...this.chapters.map(c => [c.id, `${c.num}. ${c.short}`]), ['cheat', '速查表']];
-    $('#tabs').innerHTML = items.map(([id, t]) => `<button class="tab" role="tab" data-id="${id}">${t}</button>`).join('');
-    $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) location.hash = b.dataset.id; });
+  renderNav() {
+    const li = (id, L, t, tag = '') => `<li><a href="#${id}" data-v="${id}"><span class="letter">${L}</span>${t}<span class="tag">${tag}</span></a></li>`;
+    const ext = (href, t, L = '→') => `<li><a href="${href}" ${href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}><span class="letter">${L}</span>${t}<span class="tag"></span></a></li>`;
+    $('#nav').innerHTML = li('home', '★', '總覽') + li('syllabus', 'i', '課程資訊') + '<li class="navsep"></li>' +
+      this.chapters.map(c => li(c.id, c.num, c.short, TAGS[c.id] || '')).join('') + '<li class="navsep"></li>' +
+      li('cheat', '⌘', '複雜度速查表') + ext('../algome1/', 'Midterm 1 教學') + ext('../algome2/', 'Midterm 2 教學') + ext('../algofe/', 'algofe 教學') +
+      ext('https://github.com/uuymaion/algorithm_cpp/tree/main/lecture', 'GitHub 原始碼', '⎇');
   },
   route() {
     const id = (location.hash || '#home').slice(1) || 'home';
-    document.querySelectorAll('.tab').forEach(t => {
-      const on = t.dataset.id === id; t.setAttribute('aria-selected', on);
-      if (on) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-    });
-    document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (id === 'cheat' ? 'cheat' : 'home')));
-    $('#hero').style.display = id === 'home' ? '' : 'none';
-    const m = $('#main');
-    if (id === 'home') this.home(m);
-    else if (id === 'cheat') this.cheatPage(m);
+    const m = $('#view');
+    m.style.animation = 'none'; void m.offsetWidth; m.style.animation = '';
+    if (id === 'cheat') this.cheatPage(m);
     else if (id === 'syllabus') this.syllabus(m);
     else { const c = this.chapters.find(c => c.id === id); c ? this.chapter(m, c) : this.home(m); }
-    if (id !== 'home') scrollTo({ top: 0 });
+    const on = this.chapters.some(c => c.id === id) || id === 'cheat' || id === 'syllabus' ? id : 'home';
+    document.querySelectorAll('#nav a[data-v]').forEach(a => {
+      a.classList.toggle('active', a.dataset.v === on);
+      if (a.dataset.v === on && innerWidth <= 860) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+    scrollTo({ top: 0 });
   },
   home(m) {
-    m.innerHTML = `<div class="blk-label">CHAPTERS</div><div class="notes">${this.chapters.map(c => `<a class="card" href="#${c.id}" style="text-decoration:none;display:flex;flex-direction:column">
-      <div class="ch-head"><span class="ch-num" style="font-size:30px">${c.num}</span><span class="ch-meta">/ ${c.short}</span></div>
-      <h3 style="margin:14px 0 8px;font-size:19px">${c.title}</h3><p style="margin:0 0 14px">${c.sum}</p>
-      <ul class="tags" style="margin:auto 0 0">${c.tags.map(t => `<li>${t}</li>`).join('')}</ul></a>`).join('')}</div>`;
+    m.innerHTML = `<h1>演算法互動講義</h1><p class="sub">1151 演算法（李佳衛老師）投影片整理：每章都有重點整理、可以一步一步播的互動動畫（能輸入自己的資料）、複雜度速查、小測驗，還有連到 algome1／algome2／algofe 的相關題目</p>
+      <div class="pills" style="margin-bottom:22px">${this.countdown()}</div>
+      <div class="notes">${this.chapters.map(c => `<a class="card ov" href="#${c.id}"><h3><span class="letter">${c.num}</span>${c.title}</h3><p>${c.sum}</p>
+      <div class="pills" style="margin-top:auto">${c.tags.slice(0, 5).map(t => `<span class="pill">${t}</span>`).join('')}</div></a>`).join('')}</div>`;
   },
   chapter(m, c) {
     const k = this.chapters.indexOf(c), prev = this.chapters[k - 1], next = this.chapters[k + 1];
-    const secs = [['notes', '重點'], ['viz', '互動動畫'], ['cx', '複雜度'], ['quiz', '小測驗'], ['links', '相關題目']].filter(([s]) => s !== 'links' || c.links?.length);
-    m.innerHTML = `<div class="ch-head"><span class="ch-num">${c.num}</span><span class="ch-meta">/ ${c.en}</span></div>
-      <h1 class="ch-title">${c.title}</h1><p class="ch-sum">${c.sum}</p><ul class="tags">${c.tags.map(t => `<li>${t}</li>`).join('')}</ul>
-      <nav class="jump">${secs.map(([s, t]) => `<a href="javascript:void 0" data-jump="${s}">${t}</a>`).join('')}</nav>
-      <section class="blk" id="s-notes"><div class="blk-label">NOTES</div><h2>重點整理</h2><div class="notes">${c.notes.map(n => `<div class="card ${n.wide ? 'wide' : ''}"><h3>${n.t}</h3>${n.h}</div>`).join('')}</div></section>
-      <section class="blk" id="s-viz"><div class="blk-label">INTERACTIVE</div><h2>互動動畫</h2><p class="ch-sum" style="font-size:14px">按「下一步」一格一格看，或按播放；手機可以在圖上左右滑動切換步驟。上面的欄位可以改成自己的資料再按「套用」</p>${c.viz.map((v, i) => `<div data-viz="${i}"></div>`).join('')}</section>
-      <section class="blk" id="s-cx"><div class="blk-label">COMPLEXITY</div><h2>複雜度速查</h2><div id="cxbox"></div></section>
-      <section class="blk" id="s-quiz"><div class="blk-label">QUIZ</div><h2>小測驗</h2><div id="quizbox"></div></section>
-      ${c.links?.length ? `<section class="blk" id="s-links"><div class="blk-label">PRACTICE</div><h2>相關題目（algorithm_cpp）</h2><div class="links">${c.links.map(l => `<a class="dl" href="../${l.repo}/#prob-${l.p}" target="_blank" rel="noopener"><span class="dl-g">${l.repo}<br>${l.p.toUpperCase()}</span><span>${l.t}<small>${l.why}</small></span><span class="dl-a">↗</span></a>`).join('')}</div></section>` : ''}
-      <div class="pager">${prev ? `<a class="btn" href="#${prev.id}">← Ch ${prev.num} ${prev.short}</a>` : `<a class="btn" href="#syllabus">← 課程資訊</a>`}${next ? `<a class="btn" href="#${next.id}">Ch ${next.num} ${next.short} →</a>` : `<a class="btn" href="#cheat">速查表 →</a>`}</div>`;
-    m.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', () => $('#s-' + a.dataset.jump).scrollIntoView({ behavior: 'smooth' })));
+    const secs = [['notes', '重點整理'], ['viz', '互動動畫'], ['cx', '複雜度'], ['quiz', '小測驗'], ['links', '相關題目']].filter(([s]) => s !== 'links' || c.links?.length);
+    m.innerHTML = `<div class="pills"><span class="pill acc">Chapter ${c.num}</span><span class="pill">${c.en}</span></div>
+      <h1>${c.title}</h1><p class="sub">${c.sum}</p><div class="pills">${c.tags.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+      <nav class="jump">${secs.map(([s, t], i) => `<a href="javascript:void 0" data-jump="${s}" class="${i ? '' : 'on'}">${t}</a>`).join('')}</nav>
+      <section class="blk" id="s-notes"><h2>重點整理</h2><div class="notes">${c.notes.map(n => `<div class="card ${n.wide ? 'wide' : ''}"><h3>${n.t}</h3>${n.h}</div>`).join('')}</div></section>
+      <section class="blk" id="s-viz"><h2>互動動畫</h2><div class="note" style="margin-top:0">按「下一步」一格一格看，或按播放；手機可以在圖上左右滑動切換步驟。點「✎ 改成自己的資料」可以換成自己的輸入再按「套用」</div>${c.viz.map((v, i) => `<div data-viz="${i}"></div>`).join('')}</section>
+      <section class="blk" id="s-cx"><h2>複雜度速查</h2><div id="cxbox"></div></section>
+      <section class="blk" id="s-quiz"><h2>小測驗</h2><div id="quizbox"></div></section>
+      ${c.links?.length ? `<section class="blk" id="s-links"><h2>相關題目（algorithm_cpp）</h2><div class="links">${c.links.map(l => `<a class="dl" href="../${l.repo}/#prob-${l.p}" target="_blank" rel="noopener"><span class="dl-g">${l.repo}<br>${l.p.toUpperCase()}</span><span>${l.t}<small>${l.why}</small></span><span class="dl-a">↗</span></a>`).join('')}</div></section>` : ''}
+      <div class="pager">${prev ? `<a class="btn" href="#${prev.id}">← ${prev.num}. ${prev.short}</a>` : `<a class="btn" href="#syllabus">← 課程資訊</a>`}${next ? `<a class="btn" href="#${next.id}">${next.num}. ${next.short} →</a>` : `<a class="btn" href="#cheat">速查表 →</a>`}</div>`;
+    const jl = m.querySelectorAll('[data-jump]');
+    jl.forEach(a => a.addEventListener('click', () => { $('#s-' + a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); jl.forEach(x => x.classList.toggle('on', x === a)); }));
     c.viz.forEach((v, i) => { const el = m.querySelector(`[data-viz="${i}"]`); try { v(el); } catch (e) { el.innerHTML = `<p class="msg">⚠ ${esc(e.message)}</p>`; console.error(e); } });
     this.cxTable($('#cxbox'), this.cheat.filter(r => r.ch === c.num), false);
     Quiz($('#quizbox'), c.quiz);
   },
   cxTable(el, rows, showCh = true) {
-    if (!rows.length) { el.innerHTML = '<p class="ch-sum">這章是概念介紹，沒有特定演算法的複雜度</p>'; return; }
+    if (!rows.length) { el.innerHTML = '<p class="sub">這章是概念介紹，沒有特定演算法的複雜度</p>'; return; }
     el.innerHTML = table(['演算法', ...(showCh ? ['章'] : []), 'Best', 'Average', 'Worst', '空間', '備註'],
-      rows.map(r => [r.n, ...(showCh ? [`<a href="#ch${r.ch.toLowerCase()}" style="color:var(--peach)">${r.ch}</a>`] : []), r.b, r.a, r.w, r.s || '', r.note || '']),
+      rows.map(r => [r.n, ...(showCh ? [`<a href="#ch${r.ch.toLowerCase()}">${r.ch}</a>`] : []), r.b, r.a, r.w, r.s || '', r.note || '']),
       (i, j) => j === 0 ? '' : (j === (showCh ? 6 : 5) ? 'note' : (j >= (showCh ? 2 : 1) && j <= (showCh ? 4 : 3) ? 'o' : '')), 'cx').replace('class="scroll"', 'class="scroll cx-wrap"') +
       `<div class="cx-cards">${rows.map(r => `<div class="cxc"><div class="cxc-h"><b>${r.n}</b>${showCh ? `<a href="#ch${r.ch.toLowerCase()}">Ch ${r.ch}</a>` : ''}</div><dl>${[['Best', r.b], ['Avg', r.a], ['Worst', r.w], ['空間', r.s]].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${r.note ? `<p>${r.note}</p>` : ''}</div>`).join('')}</div>` +
       '<p class="legend">B/A/W = best / average / worst case；都一樣時代表 every-case T(n)。考試常問：能不能說出「基本運算」和「輸入大小」是什麼</p>';
     // 第一欄要左對齊
-    el.querySelectorAll('tr').forEach(tr => { const c = tr.children[0]; if (c && c.tagName === 'TH' && tr.rowIndex > 0) { c.style.textAlign = 'left'; c.style.whiteSpace = 'normal'; c.style.color = 'var(--ink)'; } });
+    el.querySelectorAll('tr').forEach(tr => { const c = tr.children[0]; if (c && c.tagName === 'TH' && tr.rowIndex > 0) { c.style.textAlign = 'left'; c.style.whiteSpace = 'normal'; c.style.color = 'var(--text)'; } });
   },
   cheatPage(m) {
     const chs = [...new Set(this.cheat.map(r => r.ch))];
-    m.innerHTML = `<div class="ch-head"><span class="ch-num">O( )</span><span class="ch-meta">/ Complexity Cheat Sheet</span></div>
-    <h1 class="ch-title">複雜度速查表</h1><p class="ch-sum">全部章節的演算法放在一起，可以用章節篩選或直接搜尋名字</p>
-    <div class="filters"><button class="chip on" data-c="all">全部</button>${chs.map(c => `<button class="chip" data-c="${c}">Ch ${c}</button>`).join('')}</div>
+    m.innerHTML = `<div class="pills"><span class="pill acc">Cheat Sheet</span></div><h1>複雜度速查表</h1><p class="sub">全部章節的演算法放在一起，可以用章節篩選或直接搜尋名字</p>
+    <div class="filters"><button class="chip on" data-c="all">全部</button>${chs.map(c => `<button class="chip" data-c="${c}">${c}</button>`).join('')}</div>
     <label class="fld" style="max-width:360px;margin-bottom:14px">搜尋<input id="cxq" placeholder="例如 sort、Prim、背包" inputmode="search"></label><div id="cxall"></div>
-    <section class="blk" style="margin-top:36px"><div class="blk-label">ORDER</div><h2>成長速度比一比</h2><div data-growth></div></section>`;
+    <section class="blk" style="margin-top:30px"><h2>成長速度比一比</h2><div data-growth></div></section>`;
     let cur = 'all';
     const draw = () => { const q = $('#cxq').value.trim().toLowerCase(); this.cxTable($('#cxall'), this.cheat.filter(r => (cur === 'all' || r.ch === cur) && (!q || (r.n + r.note).toLowerCase().includes(q)))); };
     m.querySelector('.filters').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cur = b.dataset.c; m.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); draw(); });

@@ -69,8 +69,8 @@ App.cheat = [
 App.syllabusPage = m => {
   const wk = [[1, '09/09', 'Chapter 0~2', ''], [2, '09/16', 'Chapter 2~3', ''], [3, '09/23', 'Chapter 3~4', '上機考試'], [4, '09/30', 'Chapter 4~5', ''], [5, '10/07', 'Chapter 5', ''], [6, '10/14', 'Chapter 5~6', '上機考試'], [7, '10/21', 'Chapter 6', ''], [8, '10/28', 'Midterm Exam', '紙筆考試'], [9, '11/04', 'Chapter 7', '上機考試'], [10, '11/11', 'Chapter 7~8', ''], [11, '11/18', 'Chapter 8', ''], [12, '11/25', 'Chapter 9', '上機考試'], [13, '12/02', 'Chapter 9', ''], [14, '12/09', 'Selected Topics', ''], [15, '12/16', 'Selected Topics', '上機考試'], [16, '12/23', 'Final Exam', '紙筆考試'], [17, '12/30', 'Algorithm Games', ''], [18, '01/06', 'Algorithm Games', '']];
   const now = new Date(); const md = d => { const [a, b] = d.split('/').map(Number); return new Date(a < 6 ? 2027 : 2026, a - 1, b); };
-  m.innerHTML = `<div class="ch-head"><span class="ch-num">S</span><span class="ch-meta">/ Syllabus</span></div>
-  <h1 class="ch-title">課程資訊</h1><p class="ch-sum">2026 Fall 演算法，李佳衛老師（cwlee@utaipei.edu.tw）</p>
+  m.innerHTML = `<div class="pills"><span class="pill acc">Syllabus</span></div>
+  <h1>課程資訊</h1><p class="sub">2026 Fall 演算法，李佳衛老師（cwlee@utaipei.edu.tw）</p>
   <div class="notes">
     <div class="card"><h3>教學目標</h3>${ul(['瞭解演算法的基礎知識', '設計演算法解決資訊工程各領域的問題', '證明演算法正確性、用數學分析時間複雜度', '認識各種重要的演算法'])}</div>
     <div class="card"><h3>評量方式（最高 99 分）</h3>${ul(['期中考 <b>20%</b>（10/28）', '期末考 <b>25%</b>（12/23）', '上機考 <b>45%</b>（09/23、10/14、11/04、11/25、12/16）', '課堂參與 <b>10%</b>（課堂作業、課堂測驗）'])}<p>紙筆考 09:30~11:30（120 分鐘）、上機考 11:20~12:30（70 分鐘）</p></div>
@@ -78,7 +78,7 @@ App.syllabusPage = m => {
     <div class="card"><h3>Office Hours ／ 助教</h3>${ul(['老師：週二 09:10~12:00、15:10~17:00，週四 14:10~16:00', '研究室：中正堂三樓；實驗室 G505', '助教 傅景揚：週二 13:10~15:00，G508 或 G505', '不接受 LINE、FB 問問題，請用 e-mail'])}<p>作業僅供練習，不需繳交</p></div>
     <div class="card wide"><h3>課程進度</h3>${table(['週', '日期', '進度', '考試'], wk.map(r => [r[0], r[1], r[2], r[3]]), (i) => { const d = md(wk[i][1]); return d < new Date(now.getFullYear(), now.getMonth(), now.getDate()) ? 'dim' : (wk[i][3] ? 'hl' : ''); })}<p class="note-src">灰色是已經過去的週次，橘色是還沒到的考試</p></div>
   </div>
-  <div class="pager"><a class="btn" href="#home">← 總覽</a><a class="btn" href="#ch0">Ch 0 通俗演算法 →</a></div>`;
+  <div class="pager"><a class="btn" href="#home">← 總覽</a><a class="btn" href="#ch0">0. 通俗演算法 →</a></div>`;
 };
 
 // ===== Chapter 0 =====
@@ -354,7 +354,7 @@ App.add({
     { t: 'P 和 NP', h: ul(['只看決策問題 decision problem（答案 yes / no）', '<b>P</b>：多項式時間可以<b>解</b>的', '<b>NP</b>：給一個猜測的答案，多項式時間可以<b>驗證</b>的（nondeterministic polynomial）', 'P ⊆ NP；P = NP？是最有名的未解問題']) },
     { t: 'NP-complete 與 NP-hard', h: ul(['多項式時間轉換（reduction）A ∝ B：能解 B 就能解 A', '<b>NP-complete</b>：在 NP 裡，而且所有 NP 問題都能轉換成它', '<b>Cook 定理</b>：CNF-Satisfiability 是 NP-complete（第一個）', '<b>NP-hard</b>：所有 NP 問題都能轉換成它，但它本身不一定在 NP（例如最佳化版的 TSP）', '只要任一個 NP-complete 有多項式解，P = NP']) },
     { t: '怎麼應付 NP-hard', h: ul(['回溯、分支界限：最差指數，但實際常常可以', '<b>近似演算法</b>：保證離最佳解不遠', 'TSP（滿足三角不等式）：MST 前序走訪 ≤ 2·最佳；Christofides 1.5 倍', '<b>裝箱 Bin-Packing</b>：First Fit Decreasing 是簡單又好的近似']) },
-    { t: 'P / NP 關係圖', h: `<svg viewBox="0 0 320 190" width="100%" style="max-width:360px;display:block;margin:auto"><ellipse cx="150" cy="100" rx="140" ry="82" fill="#fec4830f" stroke="var(--peach)"/><text x="40" y="40" fill="var(--peach)" font-size="14" font-weight="700">NP</text><ellipse cx="100" cy="110" rx="62" ry="45" fill="#8fd6a61a" stroke="var(--ok)"/><text x="100" y="114" fill="var(--ok)" font-size="13" text-anchor="middle" font-weight="700">P</text><ellipse cx="225" cy="105" rx="52" ry="38" fill="#ff8b8b1a" stroke="var(--bad)"/><text x="225" y="100" fill="var(--bad)" font-size="12" text-anchor="middle" font-weight="700">NP-</text><text x="225" y="116" fill="var(--bad)" font-size="12" text-anchor="middle" font-weight="700">complete</text></svg><p class="note-src">假設 P ≠ NP 時一般畫成這樣；NP-hard 包含 NP-complete 而且可以超出 NP</p>` },
+    { t: 'P / NP 關係圖', h: `<svg viewBox="0 0 320 190" width="100%" style="max-width:360px;display:block;margin:auto"><ellipse cx="150" cy="100" rx="140" ry="82" fill="#ff9e640f" stroke="var(--peach)"/><text x="40" y="40" fill="var(--peach)" font-size="14" font-weight="700">NP</text><ellipse cx="100" cy="110" rx="62" ry="45" fill="#9ece6a1a" stroke="var(--ok)"/><text x="100" y="114" fill="var(--ok)" font-size="13" text-anchor="middle" font-weight="700">P</text><ellipse cx="225" cy="105" rx="52" ry="38" fill="#f7768e1a" stroke="var(--bad)"/><text x="225" y="100" fill="var(--bad)" font-size="12" text-anchor="middle" font-weight="700">NP-</text><text x="225" y="116" fill="var(--bad)" font-size="12" text-anchor="middle" font-weight="700">complete</text></svg><p class="note-src">假設 P ≠ NP 時一般畫成這樣；NP-hard 包含 NP-complete 而且可以超出 NP</p>` },
   ],
   viz: [Z.tspapprox, Z.binpack],
   quiz: [

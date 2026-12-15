@@ -334,7 +334,7 @@ VC.binpack = el => Player(el, {
   build(f) {
     let a = nums(F(f, 'a')).map(x => Math.max(1, Math.min(10, Math.round(x)))); const m = F(f, 'm'), fr = [], B = [];
     if (m === 'ffd') a.sort((x, y) => y - x);
-    const pal = ['#fec483', '#8ec5ff', '#8fd6a6', '#c9b3ff', '#ff8b8b', '#f5e08a'];
+    const pal = ['#ff9e64', '#8ec5ff', '#8fd6a6', '#c9b3ff', '#ff8b8b', '#f5e08a'];
     const draw = hi => `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:6px 0">${B.map((b, k) => `<div style="width:52px;text-align:center"><div style="height:200px;border:1px solid ${k === hi ? 'var(--peach)' : 'var(--line)'};display:flex;flex-direction:column-reverse">${b.map((x, j) => `<div style="height:${x * 20}px;background:${pal[(k + j) % 6]}33;border-top:1px solid ${pal[(k + j) % 6]};font:600 12px var(--mono);display:flex;align-items:center;justify-content:center">${x}</div>`).join('')}</div><small style="color:var(--muted)">箱 ${k + 1}</small></div>`).join('')}</div>`;
     const sum = b => b.reduce((s, x) => s + x, 0);
     fr.push({ html: draw(-1), msg: `物品順序：${a.join(', ')}${m === 'ffd' ? '（已由大到小排序）' : ''}` });

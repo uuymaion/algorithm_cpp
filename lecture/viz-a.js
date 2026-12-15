@@ -113,7 +113,7 @@ V.bigO = el => Widget(el, {
     const X = n => P + (W - P - 10) * n / M, Y = v => H - P - (H - P - 14) * Math.max(0, v) / ymax;
     const path = fn => Array.from({ length: M + 1 }, (_, n) => `${n ? 'L' : 'M'}${X(n).toFixed(1)} ${Y(fn(n)).toFixed(1)}`).join('');
     let bad = -1; for (let n = N; n <= 1000; n++) if (up ? g(n) > cf(n) : g(n) < cf(n)) { bad = n; break; }
-    const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}"><rect x="${X(N)}" y="10" width="${W - 10 - X(N)}" height="${H - P - 10}" fill="#fec48314"/>
+    const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}"><rect x="${X(N)}" y="10" width="${W - 10 - X(N)}" height="${H - P - 10}" fill="#7aa2f714"/>
       <line x1="${P}" y1="${H - P}" x2="${W - 10}" y2="${H - P}" stroke="#ffffff55"/><line x1="${P}" y1="10" x2="${P}" y2="${H - P}" stroke="#ffffff55"/>
       <line x1="${X(N)}" y1="10" x2="${X(N)}" y2="${H - P}" stroke="var(--peach)" stroke-dasharray="4 4"/><text x="${X(N)}" y="${H - 14}" fill="var(--peach)" font-size="12" text-anchor="middle">N=${N}</text>
       <path d="${path(g)}" fill="none" stroke="var(--blue)" stroke-width="2.5"/><path d="${path(cf)}" fill="none" stroke="var(--peach)" stroke-width="2.5"/>

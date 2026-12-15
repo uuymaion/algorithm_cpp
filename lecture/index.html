@@ -3,39 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1a1a1f">
-<title>ALGO. 演算法互動講義</title>
+<meta name="theme-color" content="#0d0f14">
+<title>演算法互動講義</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="wrap top">
-  <a class="logo" href="#home">ALGO<span>.</span></a>
-  <nav class="nav">
-    <a href="#home" data-nav="home">講義</a>
-    <a href="#cheat" data-nav="cheat">速查表</a>
-    <a href="https://github.com/uuymaion/algorithm_cpp" target="_blank" rel="noopener">GitHub</a>
-  </nav>
-</header>
-
-<div class="hero" id="hero">
-  <div class="kicker">1151 ALGORITHMS · 李佳衛</div>
-  <h1>演算法互動講義</h1>
-  <p>Chapter 0 到 Selected Topics 的重點整理，每章都有可以一步一步播的動畫、自己輸入資料玩看看、複雜度速查和小測驗</p>
-  <div class="countdown" id="countdown"></div>
-</div>
-
-<main class="wrap work">
-  <aside class="tabs-col"><div class="tabs-sticky"><div class="tabs" id="tabs" role="tablist"></div></div></aside>
-  <div class="main" id="main"></div>
+<div class="app">
+<nav class="side">
+  <div class="brand">演算法互動講義<small>1151 Algorithms · 李佳衛</small></div>
+  <ul class="navlist" id="nav"></ul>
+</nav>
+<main>
+  <div id="view"></div>
+  <div class="foot"><span>內容整理自 1151 演算法課程投影片（C.-W. Lee），動畫與練習題為自製</span><a href="https://github.com/uuymaion/algorithm_cpp/tree/main/lecture" target="_blank" rel="noopener">GitHub 原始碼</a></div>
 </main>
-
-<footer class="foot"><div class="wrap">
-  <span>內容整理自 1151 演算法課程投影片（C.-W. Lee），動畫與練習題為自製</span>
-  <span><a href="https://umon-site.lionsally017.workers.dev/" target="_blank" rel="noopener">UMON · 造物誌</a> · © 2026</span>
-</div></footer>
+</div>
 
 <script src="app.js"></script>
 <script src="viz-a.js"></script>
