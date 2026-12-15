@@ -600,13 +600,14 @@ y = 1 2 10 20 2 27      10 27     2 27 ✓</div>
     <div class="ringbox">
       <div><svg id="pr-svg" viewBox="0 0 360 360" style="width:100%;max-width:380px"></svg></div>
       <div>
-        <h3 style="margin-top:0">候選城市（每個城市取最好的那條路）</h3>
+        <h3 style="margin-top:0">所有候選邊（一端已感染、一端未感染）</h3>
+        <p style="color:var(--dim);font-size:13px;margin:-4px 0 8px">先比 freq（大的優先），一樣再比 dis（小的優先）；同一座城市有好幾條路時只算最好的那條，其他的會變灰</p>
         <table class="t" id="pr-cand"></table>
         <h3>輸出</h3><pre class="io" id="pr-out" style="margin:0"></pre>
         <p id="pr-msg" style="color:var(--dim);font-size:13px;min-height:40px"></p>
       </div>
     </div>
-    <div class="legend"><span><i style="background:#4a1d2a"></i>已感染</span><span><i style="background:#2c3d66"></i>今天被選中</span><span>邊上的標籤是 (dis, freq)；<span style="color:var(--warn)">黃色</span>的邊是候選城市目前最好的那條路</span></div>
+    <div class="legend"><span><i style="background:#4a1d2a"></i>已感染</span><span><i style="background:#2c3d66"></i>今天被選中</span><span>邊上的標籤是 (dis, freq)；<span style="color:var(--warn)">黃色實線</span>是每座候選城市最好的那條路，<span style="color:var(--warn)">黃色虛線</span>是同一座城市被比下去的路</span></div>
   </div>
   <div class="pane" data-p="g-3">
     <h2>解法拆解</h2>
@@ -1580,6 +1581,13 @@ function circlePos(V, cx, cy, R){ const p=[null]; for(let i=1;i<=V;i++){ const a
     G.e.forEach(([x,y,d,f],idx)=>{ [[x,y],[y,x]].forEach(([u,v])=>{ if(set.has(u)&&!set.has(v)){ const c={v,u,d,f,idx}; if(!best[v]||better(c,best[v])) best[v]=c; } }); });
     return Object.values(best).sort((a,b)=> better(a,b)?-1:(better(b,a)?1:0));
   }
+  function allCands(){ // 列出所有候選邊，標記每座城市最好的那條
+    const set=new Set(inf), list=[];
+    G.e.forEach(([x,y,d,f],idx)=>{ [[x,y],[y,x]].forEach(([u,v])=>{ if(set.has(u)&&!set.has(v)) list.push({v,u,d,f,idx}); }); });
+    const best={}; list.forEach(c=>{ if(!best[c.v]||better(c,best[c.v])) best[c.v]=c; });
+    list.forEach(c=>{ c.isBest = best[c.v]===c; c.bestOf = best[c.v]; });
+    return list.sort((a,b)=> (b.isBest-a.isBest) || (better(a,b)?-1:(better(b,a)?1:0)));
+  }
   function reset(g){ if(g) G=g; inf=[G.start]; lastPick=null; stop(); draw(`第 0 天：城市 ${G.start} 是第一個感染的`); }
   function step(){
     const C=cands(); if(!C.length){ draw("沒有候選城市了，傳播結束"); return false; }
@@ -1588,12 +1596,12 @@ function circlePos(V, cx, cy, R){ const p=[null]; for(let i=1;i<=V;i++){ const a
     return true;
   }
   function draw(msg){
-    const P=circlePos(G.n,180,180,125), set=new Set(inf), C=cands(), candIdx=new Set(C.map(c=>c.idx));
+    const P=circlePos(G.n,180,180,125), set=new Set(inf), A=allCands(), candIdx=new Set(A.filter(c=>c.isBest).map(c=>c.idx)), loseIdx=new Set(A.filter(c=>!c.isBest).map(c=>c.idx));
     let s="";
     G.e.forEach(([x,y,d,f],idx)=>{
-      const both=set.has(x)&&set.has(y), cand=candIdx.has(idx), picked=lastPick&&lastPick.idx===idx;
+      const both=set.has(x)&&set.has(y), cand=candIdx.has(idx)||loseIdx.has(idx), lose=loseIdx.has(idx), picked=lastPick&&lastPick.idx===idx;
       const col=picked?"#7dcfff":(cand?"#e0af68":(both?"#6a2c3a":"#343c4f"));
-      s+=`<line x1="${P[x][0]}" y1="${P[x][1]}" x2="${P[y][0]}" y2="${P[y][1]}" stroke="${col}" stroke-width="${cand||picked?3:2}"/>`;
+      s+=`<line x1="${P[x][0]}" y1="${P[x][1]}" x2="${P[y][0]}" y2="${P[y][1]}" stroke="${col}" stroke-width="${cand||picked?3:2}"${lose&&!picked?' stroke-dasharray="6 5" opacity="0.7"':''}/>`;
       const mx=(P[x][0]+P[y][0])/2, my=(P[x][1]+P[y][1])/2;
       s+=`<rect x="${mx-22}" y="${my-9}" width="44" height="17" rx="4" fill="#0d0f14"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="${cand||picked?col:"#8b93a7"}">(${d},${f})</text>`;
     });
@@ -1603,7 +1611,9 @@ function circlePos(V, cx, cy, R){ const p=[null]; for(let i=1;i<=V;i++){ const a
       if(ord>=0) s+=`<text x="${P[i][0]}" y="${P[i][1]-26}" text-anchor="middle" font-size="10" fill="#f7768e">第${ord}天</text>`;
     }
     $("#pr-svg").innerHTML=s;
-    $("#pr-cand").innerHTML=`<tr><th>城市</th><th>經由</th><th>freq ↓</th><th>dis ↑</th></tr>`+(C.length?C.map((c,i)=>`<tr class="${i===0?"found":""}"><td class="mono">${c.v}</td><td class="mono">${c.u}</td><td class="mono">${c.f}</td><td class="mono">${c.d}</td></tr>`).join(""):`<tr><td colspan="4" style="color:var(--faint)">沒有候選</td></tr>`);
+    const top=A[0], tie=A.filter(c=>c.isBest&&top&&c.f===top.f).length>1;
+    const why=(c,i)=> i===0?(tie?"freq 最高且平手中 dis 最小 → 下一個感染":"freq 最高 → 下一個感染") : c.isBest?(c.f===top.f?`城市 ${c.v} 最好的路，freq 平手但 dis ${c.d} > ${top.d}`:`城市 ${c.v} 最好的路，但 freq ${c.f} < ${top.f}`) :`城市 ${c.v} 已有更好的 ${c.bestOf.u}–${c.v}（${c.bestOf.f>c.f?`freq ${c.bestOf.f} > ${c.f}`:`freq 一樣，dis ${c.bestOf.d} < ${c.d}`}）`;
+    $("#pr-cand").innerHTML=`<tr><th>邊</th><th>連到城市</th><th>freq ↓</th><th>dis ↑</th><th>說明</th></tr>`+(A.length?A.map((c,i)=>`<tr class="${i===0?"found":""}"${c.isBest?'':' style="color:var(--faint)"'}><td class="mono"${c.isBest?'':' style="text-decoration:line-through"'}>${c.u}–${c.v}</td><td class="mono">${c.v}</td><td class="mono">${c.f}</td><td class="mono">${c.d}</td><td style="font-size:12px">${why(c,i)}</td></tr>`).join(""):`<tr><td colspan="5" style="color:var(--faint)">沒有候選</td></tr>`);
     $("#pr-out").textContent=inf.join(" ");
     $("#pr-msg").innerHTML=msg||"";
   }
