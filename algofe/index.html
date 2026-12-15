@@ -31,7 +31,7 @@ nav.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--bg2);
 .letter{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#232a3a;font-family:var(--mono);font-weight:600;font-size:12px;color:var(--acc);flex:none}
 .navlist .tag{margin-left:auto;font-size:11px;color:var(--faint)}
 .navsep{height:1px;background:var(--line);margin:12px 6px}
-main{padding:34px clamp(16px,4vw,56px) 80px;max-width:1180px;width:100%}
+main{padding:34px clamp(16px,4vw,56px) 80px;max-width:1440px;width:100%}
 .view{display:none}
 .view.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -83,8 +83,8 @@ textarea.b{background:#0b0d12;border:1px solid var(--line2);color:var(--text);bo
 .stat span{font-size:12px;color:var(--dim)}
 .yes{color:var(--ok)} .no{color:var(--bad)}
 /* code viewer */
-.codewrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
-.code{background:#0b0d12;border:1px solid var(--line);border-radius:10px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.62;padding:8px 0;max-height:640px}
+.codewrap{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px;align-items:start}
+.code{background:#0b0d12;border:1px solid var(--line);border-radius:10px;overflow:auto;font-family:var(--mono);font-size:14px;line-height:1.65;padding:8px 0;max-height:78vh}
 .code .ln{display:flex;cursor:pointer;padding:0 12px 0 0;white-space:pre}
 .code .ln:hover{background:#151a26}
 .code .ln.has .no{color:#6d7aa0}
@@ -96,7 +96,8 @@ textarea.b{background:#0b0d12;border:1px solid var(--line2);color:var(--text);bo
 .explain{position:sticky;top:20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:160px}
 .explain .lnr{font-family:var(--mono);font-size:12px;color:var(--acc)}
 .explain .hint{color:var(--faint);font-size:13px}
-.navbtns{display:flex;gap:6px;margin-top:12px}
+.navbtns{display:flex;gap:6px;margin:0 0 10px;position:sticky;top:0;z-index:2}
+.navbtns .cnt{margin-left:auto;align-self:center;font-family:var(--mono);font-size:12px;color:var(--dim)}
 /* quiz */
 .q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
 .q .opts{display:grid;gap:6px;margin-top:8px}
@@ -192,6 +193,7 @@ main{min-width:0}
     <li><a href="#cheatsheet" data-v="cheatsheet"><span class="letter">⌘</span>考前速查表<span class="tag"></span></a></li>
     <li><a href="../algome1/"><span class="letter">→</span>Midterm 1 教學<span class="tag"></span></a></li>
     <li><a href="../algome2/"><span class="letter">→</span>Midterm 2 教學<span class="tag"></span></a></li>
+    <li><a href="../lecture/"><span class="letter">→</span>演算法互動講義<span class="tag"></span></a></li>
     <li><a href="https://github.com/uuymaion/algorithm_cpp/tree/main/algofe" target="_blank" rel="noopener"><span class="letter">⎇</span>GitHub 原始碼<span class="tag"></span></a></li>
   </ul>
 </nav>
@@ -1250,11 +1252,11 @@ function buildCode(key){
   function show(idx){
     cur = idx;
     codeEl.querySelectorAll(".ln").forEach(l=>l.classList.remove("sel"));
-    if(idx<0){ ex.innerHTML = `<div class="hint">點左邊任何一行（有 ● 的行有解說），或用下面的按鈕一段一段看</div>`; ex.appendChild(nav); return; }
+    if(idx<0){ ex.innerHTML = `<div class="hint">點左邊任何一行（有 ● 的行有解說），或用程式碼上面的按鈕一段一段看</div>`; cnt.textContent=""; return; }
     const [s,e,t] = notes[idx];
     for(let i=s;i<=e;i++) codeEl.querySelector(`.ln[data-n="${i}"]`)?.classList.add("sel");
     ex.innerHTML = `<div class="lnr">第 ${s}${e!==s?" – "+e:""} 行　·　${idx+1} / ${notes.length}</div><div style="margin-top:8px">${t}</div>`;
-    ex.appendChild(nav);
+    cnt.textContent = `${idx+1} / ${notes.length}`;
     const first = codeEl.querySelector(`.ln[data-n="${s}"]`);
     if(first){ const top = first.offsetTop - codeEl.offsetTop - 40; if(top < codeEl.scrollTop || top > codeEl.scrollTop + codeEl.clientHeight - 80) codeEl.scrollTo({top, behavior:"smooth"}); }
   }
@@ -1262,7 +1264,8 @@ function buildCode(key){
   const prev = document.createElement("button"); prev.className="b"; prev.textContent="← 上一段";
   const next = document.createElement("button"); next.className="b pri"; next.textContent="下一段 →";
   prev.onclick=()=>show(Math.max(0,cur-1)); next.onclick=()=>show(Math.min(notes.length-1,cur+1));
-  nav.append(prev,next);
+  const cnt = document.createElement("span"); cnt.className="cnt";
+  nav.append(prev,next,cnt);
   codeEl.addEventListener("click", ev=>{
     const l = ev.target.closest(".ln"); if(!l) return;
     const n = +l.dataset.n;
@@ -1270,10 +1273,11 @@ function buildCode(key){
     let best=-1, bw=1e9;
     notes.forEach(([s,e],i)=>{ if(n>=s && n<=e && e-s<bw){ bw=e-s; best=i; } });
     if(best<0){ codeEl.querySelectorAll(".ln").forEach(x=>x.classList.remove("sel")); l.classList.add("sel");
-      ex.innerHTML=`<div class="lnr">第 ${n} 行</div><div class="hint" style="margin-top:8px">這行比較單純，沒有特別要說明的</div>`; ex.appendChild(nav); return; }
+      ex.innerHTML=`<div class="lnr">第 ${n} 行</div><div class="hint" style="margin-top:8px">這行比較單純，沒有特別要說明的</div>`; return; }
     show(best);
   });
-  host.append(codeEl, ex);
+  const col = document.createElement("div"); col.style.minWidth="0"; col.append(nav, codeEl); // 按鈕放在程式碼上面
+  host.append(col, ex);
   show(-1);
 }
 ["A","B","C","D","E","F","G","H"].forEach(buildCode);
