@@ -60,6 +60,17 @@ ul.clean li{margin:3px 0}
 .tabs button:hover{color:var(--text)}
 .tabs button.on{color:var(--text);border-bottom-color:var(--acc)}
 .pane{display:none}.pane.on{display:block}
+.trcode{background:#0b0d12;border:1px solid var(--line);border-radius:8px;padding:6px 0;font-family:var(--mono);font-size:12.5px;overflow-x:auto}
+.trcode div{white-space:pre;padding:1px 10px;color:var(--faint)}
+.trcode div.on{background:#1f2a44;color:var(--text)}
+.trmsg{background:var(--panel2);border-radius:8px;padding:10px 14px;margin:10px 0;min-height:46px;line-height:1.6}
+.trchip{display:inline-block;font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:6px;background:#222838;margin:0 6px 6px 0}
+.trchip.chg,.trt td.chg{background:#4a3a1a;color:var(--warn)}
+.trt{border-collapse:collapse;font-family:var(--mono);font-size:12.5px;margin:4px 0 10px}
+.trt td,.trt th{border:1px solid var(--line);padding:3px 0;text-align:center;min-width:36px}
+.trt th{color:var(--dim);font-weight:400;background:var(--panel2);padding:3px 8px}
+.trt td.rd{outline:2px solid var(--acc);outline-offset:-2px}
+.trlab{font-size:13px;color:var(--dim);margin:8px 0 2px}
 a.pill.pdf{text-decoration:none;color:var(--cyan);border-color:#25475a}
 a.pill.pdf:hover{background:#1a2b36}
 details.spoil{background:var(--panel);border:1px dashed var(--line2);border-radius:10px;padding:12px 16px}
@@ -308,6 +319,7 @@ for (int k = 0; k &lt; 8; k++) {
     <div class="codewrap" data-code="A"></div>
   </div>
 
+  <div class="pane" data-p="a-6"><h2>陣列動態：逐行跟著你的程式碼跑</h2><div data-trace="A"></div></div>
   <div class="pane" data-p="a-5"><h2>小測驗</h2><div data-quiz="A"></div></div>
 </section>
 
@@ -407,6 +419,7 @@ Case 2:
     <h2>你的程式碼 <span class="pill">algome2_b.cpp</span></h2>
     <div class="codewrap" data-code="B"></div>
   </div>
+  <div class="pane" data-p="b-6"><h2>陣列動態：逐行跟著你的程式碼跑</h2><div data-trace="B"></div></div>
   <div class="pane" data-p="b-5"><h2>小測驗</h2><div data-quiz="B"></div></div>
 </section>
 
@@ -472,6 +485,7 @@ Case 3: empty</pre></div>
     <h2>你的程式碼 <span class="pill">algome2_c.cpp</span></h2>
     <div class="codewrap" data-code="C"></div>
   </div>
+  <div class="pane" data-p="c-6"><h2>陣列動態：逐行跟著你的程式碼跑</h2><div data-trace="C"></div></div>
   <div class="pane" data-p="c-5"><h2>小測驗</h2><div data-quiz="C"></div></div>
 </section>
 
@@ -542,6 +556,7 @@ Case 3: empty</pre></div>
     <h2>你的程式碼 <span class="pill">algome2_d.cpp</span></h2>
     <div class="codewrap" data-code="D"></div>
   </div>
+  <div class="pane" data-p="d-6"><h2>陣列動態：逐行跟著你的程式碼跑</h2><div data-trace="D"></div></div>
   <div class="pane" data-p="d-5"><h2>小測驗</h2><div data-quiz="D"></div></div>
 </section>
 
@@ -632,6 +647,7 @@ while (ss &gt;&gt; col) bad[row][col] = true;</pre>
     </div>
     <details class="spoil" style="margin-top:12px"><summary>打開參考解對照</summary><div class="codewrap" data-code="ER" style="margin-top:12px"></div></details>
   </div>
+  <div class="pane" data-p="e-6"><h2>陣列動態：逐行跟著你的程式碼跑</h2><div data-trace="E"></div></div>
   <div class="pane" data-p="e-5"><h2>小測驗</h2><div data-quiz="E"></div></div>
 </section>
 
@@ -697,6 +713,7 @@ while (ss &gt;&gt; col) bad[row][col] = true;</pre>
     <h2>你的程式碼 <span class="pill">algome2_f.cpp</span></h2>
     <div class="codewrap" data-code="F"></div>
   </div>
+  <div class="pane" data-p="f-6"><h2>陣列動態：逐行跟著你的程式碼跑</h2><div data-trace="F"></div></div>
   <div class="pane" data-p="f-5"><h2>小測驗</h2><div data-quiz="F"></div></div>
 </section>
 
@@ -761,6 +778,7 @@ while (ss &gt;&gt; col) bad[row][col] = true;</pre>
     <h2>你的程式碼 <span class="pill">algome2_g.cpp</span></h2>
     <div class="codewrap" data-code="G"></div>
   </div>
+  <div class="pane" data-p="g-6"><h2>陣列動態：逐行跟著你的程式碼跑</h2><div data-trace="G"></div></div>
   <div class="pane" data-p="g-5"><h2>小測驗</h2><div data-quiz="G"></div></div>
 </section>
 
@@ -1322,7 +1340,8 @@ window.addEventListener("hashchange", route);
 const TABNAMES = ["題目重點","互動演示","解法拆解","你的程式碼","小測驗"];
 $$(".tabs").forEach(t=>{
   const k = t.dataset.for;
-  TABNAMES.forEach((name,i)=>{
+  const names = TABNAMES.concat(document.querySelector(`[data-p="${k}-6"]`) ? ["陣列動態"] : []);
+  names.forEach((name,i)=>{
     const b=document.createElement("button");
     b.textContent = name;
     b.onclick=()=>{ t.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
@@ -1788,6 +1807,259 @@ $$("[data-quiz]").forEach(host=>{
   $("#g-rnd").onclick=()=>{ $("#g-in").value=rdig(8+Math.floor(Math.random()*30)); render(); };
   render();
 })();
+
+/* ================= 陣列動態（逐行追蹤） ================= */
+const T_INF = 1e9;
+const tfmt = x => x===T_INF ? "∞" : (x===true ? "T" : (x===false ? "F" : x));
+function tTable(title, colHead, rows, note){ return {title, colHead, rows, note}; }
+function tRow(h, vals, ids, chg, rd){ return {h, cells: vals.map((v,i)=>[v, (chg.includes(ids[i])?"chg":"")+(rd.includes(ids[i])?" rd":"")])}; }
+
+
+const TRACES = {
+A:{ jump:{label:"跳到下一列", line:22}, samples:[
+  {name:"範例（2 架飛機）", planes:[[4,4,7,3,[".V..","....","..V.","...."]],[2,2,1,1,["V.",".."]]]}],
+  build(sm, S){
+    let out=[], arr=[], SUM=0; const V={};
+    const snap=(l,m,chg=[],rd=[],cv=[])=>S.push({l,m,v:{...V},cv,o:out.join("\n"),
+      t:arr.length?[tTable(`arr[i][j]（V 的格子存的是 sum = ${SUM}，畫面上顯示 V）`,arr[0].map((_,j)=>`j=${j}`),arr.map((r,i)=>tRow(`i=${i}`,r.map(x=>x===SUM?"V":x),r.map((_,j)=>`a-${i}-${j}`),chg,rd)))]:[]});
+    V.n=sm.planes.length; snap([10],`讀到 n = ${V.n} 架飛機`,[],[],["n"]);
+    sm.planes.forEach(([a,b,one,two,rows],zi)=>{
+      const z=zi+1; for(const k in V) delete V[k]; Object.assign(V,{z,a,b,one,two,sum:"—",i:"—",j:"—",input:"—"}); arr=[];
+      snap([12,14],`第 ${z} 架：a = ${a} 列、b = ${b} 行、one = ${one}、two = ${two}`,[],[],["z","a","b","one","two"]);
+      SUM=one+two; V.sum=SUM; snap([15],`sum = one + two = ${SUM}，拿來當 V 的記號`,[],[],["sum"]);
+      arr=[...Array(a)].map(()=>Array(b).fill(0)); snap([16,19],`宣告 arr[${a}][${b}]，用兩層迴圈全部設 0`,arr.flatMap((r,i)=>r.map((_,j)=>`a-${i}-${j}`)));
+      for(let i=0;i<a;i++){
+        V.i=i; V.j="—"; V.input=`"${rows[i]}"`; snap([22,23],`i = ${i}：讀進 input = "${rows[i]}"`,[],[],["i","input"]);
+        for(let j=0;j<b;j++){
+          V.j=j;
+          if(rows[i][j]!=="V"){ snap([24,25],`j = ${j}：input[${j}] = '${rows[i][j]}'，不是 V，跳過`,[],[`a-${i}-${j}`],["j"]); continue; }
+          arr[i][j]=SUM; snap([25,26],`j = ${j}：input[${j}] 是 V！arr[${i}][${j}] = sum = ${SUM}`,[`a-${i}-${j}`],[],["j"]);
+          const set=(ln,y,x,w,desc)=>{ const old=arr[y][x], nw=Math.max(old,w); arr[y][x]=nw;
+            snap(ln,`${desc}：arr[${y}][${x}] = max(${old===SUM?"sum":old}, ${w}) = ${nw===SUM?"sum（還是 V）":nw}`,nw!==old?[`a-${y}-${x}`]:[],[`a-${y}-${x}`]); };
+          if(i>0){ snap([27],`i > 0，有上一列`);
+            if(j>0) set([28],i-1,j-1,two,"左上斜角用 two");
+            if(j<b-1) set([29],i-1,j+1,two,"右上斜角用 two");
+            set([30],i-1,j,one,"正上方用 one"); }
+          if(i<a-1){ snap([32],`i < a-1，有下一列`);
+            if(j>0) set([33],i+1,j-1,two,"左下斜角用 two");
+            if(j<b-1) set([34],i+1,j+1,two,"右下斜角用 two");
+            set([35],i+1,j,one,"正下方用 one"); }
+          if(j>0) set([37],i,j-1,one,"左邊用 one");
+          if(j<b-1) set([38],i,j+1,one,"右邊用 one");
+        }
+      }
+      V.i=V.j="—"; out.push(`Airplane #${z}:`); arr.forEach(r=>out.push(r.map(x=>x===SUM?"V":x).join("")));
+      snap([42,49],`印出第 ${z} 架：等於 sum 的格子印 V，其他印數字`);
+    });
+  }},
+B:{ jump:{label:"跳到下一次 dfs", line:12}, samples:[
+  {name:"範例第 1 筆：6", input:6}],
+  build(sm, S){
+    const MAX=40, N=sm.input, out=[]; let isprime=Array(MAX).fill("?"), vis=[], ans=[]; const stack=[];
+    const V={input:"—",first:"—",how:1,n:"—",i:"—"};
+    const pr=[0,20].map(s=>[...Array(20).keys()].map(k=>k+s));
+    const idx=[...Array(N).keys()].map(i=>i+1);
+    const snap=(l,m,chg=[],rd=[],cv=[])=>{ const t=[tTable("isprime[0..39]（T = 質數）",[...Array(20).keys()].map(k=>`+${k}`),pr.map(r=>tRow(`${r[0]}~${r[19]}`,r.map(k=>isprime[k]),r.map(k=>`p-${k}`),chg,rd)))];
+      if(vis.length) t.push(tTable(`vis 和 ans（只顯示 1 到 ${N}）`,idx,[tRow("vis",idx.map(i=>vis[i]),idx.map(i=>`vis-${i}`),chg,rd),tRow("ans",idx.map(i=>ans[i]),idx.map(i=>`ans-${i}`),chg,rd)]));
+      S.push({l,m,v:{...V,"呼叫堆疊":stack.length?stack.join(" → "):"空的"},cv,o:out.join("\n"),t}); };
+    isprime=Array(MAX).fill(true); isprime[0]=isprime[1]=false; V.first=true;
+    snap([31,35],`isprime 開 40 格全部 true，0 和 1 改成 false`,[...Array(MAX).keys()].map(k=>`p-${k}`));
+    for(let i=2;i*i<MAX;i++){ const c=[]; for(let j=i*i;j<MAX;j+=i){ isprime[j]=false; c.push(`p-${j}`); } V.i=i;
+      snap([37,38],`篩法 i = ${i}：從 ${i*i} 開始，每隔 ${i} 標成不是質數`,c,[],["i"]); }
+    V.i="—"; V.input=N; snap([40],`讀到 input = ${N}`,[],[],["input"]);
+    V.first=false; snap([41],`第一筆，不用先換行，first 改成 false`,[],[],["first"]);
+    vis=Array(MAX).fill(false); ans=Array(MAX).fill(0); ans[1]=1; vis[1]=true;
+    snap([43,46],`vis 全 false、ans 全 0。第 1 個位置固定放 1：ans[1] = 1、vis[1] = true`,["ans-1","vis-1"]);
+    out.push(`Case ${V.how}:`); V.how++; snap([47],`印出 Case 1:`,[],[],["how"]);
+    function dfs(n){
+      stack.push(`dfs(${n})`); V.n=n; V.i="—";
+      if(n===N+1){
+        const s=ans[N]+ans[1];
+        if(!isprime[s]){ snap([12,14],`進入 dfs(${n})：${N} 個位置都放好了。最後一個 ${ans[N]} + 第一個 1 = ${s} 不是質數，環接不起來，return`,[],[`p-${s}`],["n"]); stack.pop(); return; }
+        out.push(idx.map(i=>ans[i]).join(" ")+" ");
+        snap([12,18],`進入 dfs(${n})：${N} 個位置都放好了，最後一個 ${ans[N]} + 1 = ${s} 也是質數，印出這組解`,[],[`p-${s}`],["n"]);
+      } else snap([12,13],`進入 dfs(${n})：要決定第 ${n} 個位置放什麼`,[],[],["n"]);
+      for(let i=2;i<N+1;i++){ V.n=n; V.i=i;
+        if(vis[i]){ snap([20,21],`i = ${i}：已經用過了，跳過`,[],[`vis-${i}`],["i"]); continue; }
+        const s=ans[n-1]+i;
+        if(!isprime[s]){ snap([20,21],`i = ${i}：前一個 ${ans[n-1]} + ${i} = ${s} 不是質數，跳過`,[],[`p-${s}`,`vis-${i}`],["i"]); continue; }
+        vis[i]=true; ans[n]=i; snap([21,23],`i = ${i}：沒用過，而且 ${ans[n-1]} + ${i} = ${s} 是質數，放進去：vis[${i}] = true、ans[${n}] = ${i}`,[`vis-${i}`,`ans-${n}`],[`p-${s}`],["i"]);
+        snap([24],`呼叫 dfs(${n+1})`); dfs(n+1); V.n=n; V.i=i;
+        vis[i]=false; snap([25],`回到 dfs(${n})：把 ${i} 拿掉，vis[${i}] = false（回溯），試下一個數字`,[`vis-${i}`],[],["n","i"]);
+      }
+      V.i="—"; snap([27,28],`dfs(${n}) 的 i 都試完了，回到上一層`); stack.pop();
+    }
+    if(N%2===0){ snap([48],`input = ${N} 是偶數，呼叫 dfs(2)`); dfs(2); }
+    else snap([48],`input 是奇數，不可能排成環，不用找`);
+    V.n="—";
+  }},
+C:{ jump:{label:"跳到下一個字串", line:18}, samples:[
+  {name:"範例：3 個字串", strs:["ABCC","AABBBBDDDDD","ABCDFFFF"]}],
+  build(sm, S){
+    const codes=[65,66,67,68,69,70], out=[]; let arr=null, line="";
+    const V={n:sm.strs.length,z:"—",haveans:false,input:"—",i:"—"};
+    const snap=(l,m,chg=[],rd=[],cv=[])=>S.push({l,m,v:{...V},cv,o:out.concat(line?[line]:[]).join("\n"),
+      t:arr?[tTable("arr[i]（只顯示 A~F，65~70，其他都是 0）",codes.map(c=>`${c} '${String.fromCharCode(c)}'`),[tRow("arr",codes.map(c=>arr[c]),codes.map(c=>`arr-${c}`),chg,rd)])]:[]});
+    snap([14],`讀到 n = ${V.n}`,[],[],["n"]);
+    const isP=v=>{ if(v<=1) return false; for(let i=2;i<v;i++) if(v%i===0) return false; return true; };
+    sm.strs.forEach((s,zi)=>{
+      const z=zi+1; V.z=z; arr=Array(128).fill(0); V.haveans=false; V.input="—"; V.i="—";
+      snap([17,19],`第 ${z} 筆：arr[0..127] 全部歸 0，haveans = false`,codes.map(c=>`arr-${c}`),[],["z","haveans"]);
+      V.input=`"${s}"`; line=`Case ${z}: `; snap([20,21],`讀到 input = "${s}"，先印 Case ${z}:`,[],[],["input"]);
+      for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); arr[c]++; V.i=i;
+        snap([22],`i = ${i}：input[${i}] = '${s[i]}'，ASCII 是 ${c}，arr[${c}]++ → ${arr[c]}`,[`arr-${c}`],[],["i"]); }
+      V.i="—"; snap([23],`接著 i 從 0 掃到 127。arr 是 0 的直接跳過，下面只停在有出現的字元`);
+      for(const c of codes){ if(!arr[c]) continue; V.i=c; const p=isP(arr[c]);
+        if(p){ V.haveans=true; line+=String.fromCharCode(c); snap([24,26],`i = ${c}（'${String.fromCharCode(c)}'）：arr = ${arr[c]}，${arr[c]} 是質數，印出 ${String.fromCharCode(c)}`,[],[`arr-${c}`],["i","haveans"]); }
+        else snap([24],`i = ${c}（'${String.fromCharCode(c)}'）：arr = ${arr[c]}，${arr[c]} 不是質數，不印`,[],[`arr-${c}`],["i"]); }
+      V.i="—";
+      if(!V.haveans){ line+="empty"; snap([29],`haveans 還是 false，一個都沒有，印 empty`); }
+      out.push(line); line=""; snap([30],`換行`);
+    });
+  }},
+D:{ jump:{label:"跳到下一個 n", line:25}, samples:[
+  {name:"範例：4 5 6 8 11 12", input:[4,5,6,8,11,12]}],
+  build(sm, S){
+    const SHOW=31, out=[]; let list=Array(SHOW).fill(false);
+    const V={i:"—",j:"—",n:"—",ansone:"—",anstwo:"—",start:"—"};
+    const ks=[...Array(SHOW).keys()];
+    const snap=(l,m,chg=[],rd=[],cv=[])=>S.push({l,m,v:{...V},cv,o:out.join("\n"),
+      t:[tTable("list[0..30]（bitset，T = 合數；isprime(i) 就是 !list[i]）",ks,[tRow("list",ks.map(k=>list[k]),ks.map(k=>`l-${k}`),chg,rd),tRow("質數？",ks.map(k=>list[k]?"":"質"),ks.map(k=>`q-${k}`),[],[])])],});
+    snap([10],`list 是 bitset，有 1 億格，一開始全部 false。畫面只顯示 0~30`);
+    list[0]=list[1]=true; snap([17,19],`0 和 1 不是質數，設 true；2 是質數，設 false`,["l-0","l-1","l-2"]);
+    for(let i=2;i*i<=SHOW-1;i++){ V.i=i;
+      if(list[i]){ snap([21,22],`i = ${i}：list[${i}] 是 true，${i} 已經是合數，它的倍數之前就標過了，跳過`,[],[`l-${i}`],["i"]); continue; }
+      const c=[]; for(let j=i*i;j<SHOW;j+=i){ list[j]=true; c.push(`l-${j}`); }
+      snap([21,22],`i = ${i}：${i} 是質數，從 ${i*i} 開始每隔 ${i} 標成合數（畫面只到 30）`,c,[`l-${i}`],["i"]); }
+    V.i="—"; snap([21,23],`i 會一直跑到 i×i > 1 億（i 到 10000），後面的畫面看不到，結果一樣：沒被標到的就是質數`);
+    const isP=k=>!list[k];
+    for(const n of sm.input){
+      Object.assign(V,{n,ansone:-1,anstwo:-1,start:"—",i:"—"});
+      snap([25,26],`讀到 n = ${n}，ansone = anstwo = -1`,[],[],["n","ansone","anstwo"]);
+      if(n%2!==0){
+        if(n>2 && isP(n-2)){ V.ansone=2; V.anstwo=n-2; snap([27,31],`n 是奇數，只能是 2 + ${n-2}。${n-2} 是質數，答案是 2 和 ${n-2}`,[],[`l-${n-2}`],["ansone","anstwo"]); }
+        else snap([27,29],`n 是奇數，只能是 2 + ${n-2}。${n-2} 不是質數，沒有答案`,[],[`l-${n-2}`]);
+      } else {
+        let st=Math.floor(n/2)-1; V.start=st; snap([33,36],`n 是偶數，start = n/2 − 1 = ${st}`,[],[],["start"]);
+        if(st%2===0){ st--; V.start=st; snap([37],`start 是偶數，減一變成 ${st}`,[],[],["start"]); }
+        else snap([37],`start = ${st} 已經是奇數`);
+        if(st<3) snap([40],`i = ${st} < 3，迴圈一次都不會跑`);
+        for(let i=st;i>=3;i-=2){ V.i=i;
+          if(isP(i)&&isP(n-i)){ V.ansone=i; V.anstwo=n-i; snap([40,44],`i = ${i}：${i} 和 ${n-i} 都是質數，找到了，break`,[],[`l-${i}`,`l-${n-i}`],["i","ansone","anstwo"]); break; }
+          snap([40,41],`i = ${i}：${i} 和 ${n-i} 不全是質數，i −= 2`,[],[`l-${i}`,`l-${n-i}`],["i"]); }
+      }
+      V.i="—";
+      if(V.ansone===-1){ out.push(`${n} is not the sum of two primes!`); snap([48],`ansone 還是 -1，印 not the sum`); }
+      else { out.push(`${n} is the sum of ${V.ansone} and ${V.anstwo}.`); snap([49],`印出 ${n} is the sum of ${V.ansone} and ${V.anstwo}.`); }
+    }
+  }},
+E:{ jump:{label:"跳到下一筆測資", line:28}, samples:[
+  {name:"範例（2 筆）", cases:[[4,5,["1","2 2","3 3 5","4"]],[5,5,["1","2 1 2 3 4","3 1 2 3","4 1 2 3 5","5 1 2 3"]]]}],
+  build(sm, S){
+    const MOD=1000000007, out=[]; let arr=[], done=[], line=""; const stack=[];
+    const V={how:sm.cases.length,w:"—",n:"—",i:"—",x:"—",y:"—"};
+    const snap=(l,m,chg=[],rd=[],cv=[])=>S.push({l,m,v:{...V,"呼叫堆疊":stack.length?stack.join(" → "):"空的"},cv,o:out.concat(line?[line]:[]).join("\n"),
+      t:arr.length?[tTable("arr[x][y]（走到這個路口的走法數）",arr[0].map((_,y)=>`y=${y}`),arr.map((r,x)=>tRow(`x=${x}`,r,r.map((_,y)=>`a-${x}-${y}`),chg,rd))),
+                    tTable("done[x][y]（1 = 算好了，或是危險路口）",done[0].map((_,y)=>`y=${y}`),done.map((r,x)=>tRow(`x=${x}`,r,r.map((_,y)=>`d-${x}-${y}`),chg,rd)))]:[]});
+    snap([26],`讀到 how = ${V.how} 筆`,[],[],["how"]);
+    function dp(x,y){
+      stack.push(`dp(${x},${y})`); V.x=x; V.y=y;
+      if(done[x][y]){ snap([11,12],`進入 dp(${x}, ${y})：done 是 1，直接回傳 arr[${x}][${y}] = ${arr[x][y]}`,[],[`d-${x}-${y}`,`a-${x}-${y}`],["x","y"]); stack.pop(); return arr[x][y]; }
+      snap([11,12],`進入 dp(${x}, ${y})：done 是 0，還沒算`,[],[`d-${x}-${y}`],["x","y"]);
+      if(x>0){ snap([13,14],`x > 0，可以從上面 (${x-1}, ${y}) 走下來，呼叫 dp(${x-1}, ${y})`); const r=dp(x-1,y); V.x=x; V.y=y; arr[x][y]=(arr[x][y]+r)%MOD;
+        snap([14,15],`回到 dp(${x}, ${y})：arr[${x}][${y}] += ${r} → ${arr[x][y]}`,[`a-${x}-${y}`],[`a-${x-1}-${y}`],["x","y"]); }
+      if(y>0){ snap([17,18],`y > 0，可以從左邊 (${x}, ${y-1}) 走過來，呼叫 dp(${x}, ${y-1})`); const r=dp(x,y-1); V.x=x; V.y=y; arr[x][y]=(arr[x][y]+r)%MOD;
+        snap([18,19],`回到 dp(${x}, ${y})：arr[${x}][${y}] += ${r} → ${arr[x][y]}`,[`a-${x}-${y}`],[`a-${x}-${y-1}`],["x","y"]); }
+      done[x][y]=1; snap([21,22],`done[${x}][${y}] = 1，回傳 ${arr[x][y]}`,[`d-${x}-${y}`]);
+      stack.pop(); return arr[x][y];
+    }
+    sm.cases.forEach(([w,n,rows])=>{
+      Object.assign(V,{w,n,i:"—",x:"—",y:"—"}); arr=[]; done=[];
+      snap([27,28],`讀到 w = ${w} 條橫路、n = ${n} 條直路`,[],[],["w","n"]);
+      arr=[...Array(w)].map(()=>Array(n).fill(0)); done=[...Array(w)].map(()=>Array(n).fill(0));
+      snap([29,31],`arr、done 都開 ${w}×${n} 全 0`);
+      rows.forEach((r,i)=>{ V.i=i; const nums=r.split(" ").map(Number).slice(1); const c=[]; nums.forEach(v=>{ done[i][v-1]=1; c.push(`d-${i}-${v-1}`); });
+        snap([33,40],`i = ${i}：讀到 "${r}"。第一個數字是路的編號，丟掉${nums.length?`；後面 ${nums.join("、")} 是危險路口，done[${i}][v−1] = 1`:"；後面沒有數字，這條路沒有危險路口"}`,c,[],["i"]); });
+      V.i="—";
+      if(done[0][0]===0){ arr[0][0]=1; snap([42,43],`起點 (0, 0) 不危險，arr[0][0] = 1`,["a-0-0"]);
+        snap([44],`呼叫 dp(${w-1}, ${n-1})，算到終點的走法數`); const r=dp(w-1,n-1); V.x=V.y="—"; out.push(String(r)); snap([44,46],`輸出 ${r}，換行`); }
+      else { out.push("0"); snap([45,46],`起點就是危險路口，輸出 0`); }
+    });
+  }},
+F:{ jump:{label:"跳到排序", line:16}, samples:[
+  {name:"範例：3 筆租借", n:3, P:[[1,6],[3,12],[6,18]]}],
+  build(sm, S){
+    const out=[]; let time=[]; const V={n:sm.n,i:"—",count:"—",ans:"—"};
+    const snap=(l,m,chg=[],rd=[],cv=[])=>S.push({l,m,v:{...V},cv,o:out.join("\n"),
+      t:time.length?[tTable("time（first = 時間，second = +1 借出、−1 歸還）",time.map((_,i)=>i),[tRow("first",time.map(p=>p[0]),time.map((_,i)=>`f-${i}`),chg,rd),tRow("second",time.map(p=>p[1]>0?"+1":"−1"),time.map((_,i)=>`s-${i}`),chg,rd)])]:[]});
+    snap([8,9],`讀到 n = ${sm.n}，time 是空的`,[],[],["n"]);
+    sm.P.forEach(([f,e],i)=>{ V.i=i; time.push([f,1]); time.push([e,-1]); const k=time.length;
+      snap([11,14],`i = ${i}：借 ${f}、還 ${e}，放進 {${f}, +1} 和 {${e}, −1}`,[`f-${k-2}`,`s-${k-2}`,`f-${k-1}`,`s-${k-1}`],[],["i"]); });
+    V.i="—"; time.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    snap([16],`排序：時間小的在前；時間一樣時 −1 在 +1 前面（pair 會比第二個值），所以同一時間先還再借`,time.flatMap((_,i)=>[`f-${i}`,`s-${i}`]));
+    V.count=0; V.ans=0; snap([17,18],`count = 0（目前借出幾套）、ans = 0（最多幾套）`,[],[],["count","ans"]);
+    time.forEach((p,i)=>{ V.count+=p[1]; const old=V.ans; V.ans=Math.max(V.count,V.ans);
+      snap([19,21],`時間 ${p[0]}：${p[1]>0?"借出":"歸還"}，count ${p[1]>0?"+1":"−1"} → ${V.count}。ans = max(${V.count}, ${old}) = ${V.ans}`,[],[`f-${i}`,`s-${i}`],V.ans!==old?["count","ans"]:["count"]); });
+    out.push(String(V.ans)); snap([23],`輸出 ans = ${V.ans}`);
+  }},
+G:{ jump:{label:"跳到下一個數字", line:12}, samples:[
+  {name:"範例：123456789、593825856", input:["123456789","593825856"]}],
+  build(sm, S){
+    const out=[]; let s=""; const V={n:sm.input.length,input:"—",i:"—",count:"—",value:"—",signf:"—",sum:"—"};
+    const snap=(l,m,chg=[],rd=[],cv=[])=>S.push({l,m,v:{...V},cv,o:out.join("\n"),
+      t:s?[tTable("input（從最後一位往前讀）",[...s].map((_,i)=>i),[tRow("input",[...s],[...s].map((_,i)=>`c-${i}`),chg,rd)])]:[]});
+    snap([10],`讀到 n = ${V.n}`,[],[],["n"]);
+    for(const str of sm.input){
+      s=str; Object.assign(V,{input:`"${str}"`,i:"—",count:0,value:0,signf:1,sum:0});
+      snap([11,16],`讀到 input = "${str}"。sum = 0、value = 0、signf = 1、count = 0`,[],[],["input","sum","value","signf","count"]);
+      for(let i=str.length-1;i>=0;i--){
+        V.i=i; const d=str.charCodeAt(i)-48, c=V.count;
+        if(c===0){ V.value=d; } else if(c===1){ V.value+=10*d; } else { V.value+=100*d; }
+        V.count++;
+        snap([18+c],`i = ${i}：input[${i}] = '${str[i]}'，count = ${c}，${c===0?`個位：value = ${d}`:c===1?`十位：value += 10×${d} → ${V.value}`:`百位：value += 100×${d} → ${V.value}`}，count++ → ${V.count}`,[],[`c-${i}`],["i","value","count"]);
+        if(V.count===3){ const add=V.value*V.signf; V.sum+=add; const sg=V.signf; V.count=0; V.value=0; V.signf*=-1;
+          snap([23,27],`湊滿 3 位一組：sum += ${add/sg} × ${sg} → ${V.sum}。count、value 歸 0，signf 變號 → ${V.signf}`,[],[],["sum","count","value","signf"]); }
+      }
+      V.i="—"; const add=V.value*V.signf; V.sum+=add; snap([30],`最後剩下不滿 3 位的 value = ${V.value}，sum += ${V.value} × ${V.signf} → ${V.sum}`,[],[],["sum"]);
+      const ok=V.sum%13===0; out.push(`${Math.abs(V.sum)} ${ok?"YES":"NO"}`);
+      snap(ok?[31]:[31,32],`${Math.abs(V.sum)} ${ok?"是":"不是"} 13 的倍數，印 ${Math.abs(V.sum)} ${ok?"YES":"NO"}`);
+    }
+  }},
+};
+
+function mountTracer(host){
+  const key=host.dataset.trace, cfg=TRACES[key];
+  const code=document.getElementById("src-"+key).textContent.replace(/^\n/,"").split("\n");
+  host.innerHTML=`<div class="ctrl">${cfg.samples.map((s,i)=>`<button class="b" data-sm="${i}">${s.name}</button>`).join("")}</div>
+  <div class="ctrl"><button class="b" data-a="bk">← 上一步</button><button class="b pri" data-a="nx">下一步 →</button><button class="b" data-a="pl">▶ 播放</button><button class="b" data-a="jp">${cfg.jump.label}</button><button class="b" data-a="rs">重設</button>
+  <span style="color:var(--dim);font-size:13px;margin-left:6px">速度</span><input type="range" min="1" max="10" value="4" data-a="sp" style="width:120px"><span data-a="cnt" style="color:var(--dim);font-size:13px"></span></div>
+  <div class="trcode" data-a="code"></div><div class="trmsg" data-a="msg"></div><div data-a="vars"></div><div data-a="tabs"></div>
+  <div class="trlab">輸出</div><pre class="io" data-a="out" style="margin:0;min-height:22px"></pre>
+  <div class="legend" style="margin-top:10px"><span><i style="background:#4a3a1a"></i>這一步被改掉的格子或變數</span><span><i style="border:2px solid var(--acc)"></i>這一步拿來讀、比較的格子</span></div>`;
+  const q=a=>host.querySelector(`[data-a="${a}"]`);
+  let S=[], idx=0, timer=null, cur=0;
+  function render(){
+    const st=S[idx], lo=st.l[0], hi=st.l[st.l.length-1], mn=Math.min(...st.l), mx=Math.max(...st.l);
+    const a=Math.max(1,Math.min(mn-3, code.length-10)), b=Math.min(code.length,Math.max(a+10,mx+2));
+    q("code").innerHTML=""; for(let i=a;i<=b;i++){ const d=document.createElement("div"); d.className=(i>=mn&&i<=mx)?"on":""; d.textContent=String(i).padStart(2," ")+"  "+code[i-1]; q("code").appendChild(d); }
+    q("msg").textContent=st.m;
+    q("vars").innerHTML=Object.entries(st.v).map(([k,v])=>`<span class="trchip${st.cv.includes(k)?" chg":""}">${esc(k)} = ${esc(String(tfmt(v)))}</span>`).join("");
+    q("tabs").innerHTML=st.t.map(t=>`<div class="trlab">${esc(t.title)}</div><div style="overflow-x:auto"><table class="trt"><tr><th></th>${t.colHead.map(h=>`<th>${esc(String(h))}</th>`).join("")}</tr>${t.rows.map(r=>`<tr><th>${esc(String(r.h))}</th>${r.cells.map(([v,c])=>`<td class="${c}">${esc(String(tfmt(v)))}</td>`).join("")}</tr>`).join("")}</table></div>${t.note?`<div style="color:var(--dim);font-size:12px;margin:-6px 0 8px">${esc(t.note)}</div>`:""}`).join("");
+    q("out").textContent=st.o;
+    q("cnt").textContent=`第 ${idx+1} / ${S.length} 步`;
+    host.querySelectorAll("[data-sm]").forEach(b=>b.classList.toggle("pri", +b.dataset.sm===cur));
+  }
+  function go(d){ idx=Math.max(0,Math.min(S.length-1,idx+d)); render(); if(idx===S.length-1) stop(); }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} q("pl").textContent="▶ 播放"; }
+  function play(){ if(timer){stop();return;} if(idx===S.length-1) idx=0; timer=setInterval(()=>go(1),2200-q("sp").value*200); q("pl").textContent="⏸ 暫停"; }
+  function load(i){ stop(); cur=i; S=[]; cfg.build(cfg.samples[i],S); idx=0; render(); }
+  host.querySelectorAll("[data-sm]").forEach(b=>b.onclick=()=>load(+b.dataset.sm));
+  q("bk").onclick=()=>{stop();go(-1);}; q("nx").onclick=()=>{stop();go(1);}; q("pl").onclick=play; q("rs").onclick=()=>{stop();idx=0;render();};
+  q("sp").oninput=()=>{ if(timer){stop();play();} };
+  q("jp").onclick=()=>{ stop(); for(let i=idx+1;i<S.length;i++){ if((cfg.jump.line<0?S[i].key:S[i].l[0]===cfg.jump.line)||i===S.length-1){idx=i;break;} } render(); };
+  load(0);
+}
+$$("[data-trace]").forEach(mountTracer);
 
 route();
 </script>
