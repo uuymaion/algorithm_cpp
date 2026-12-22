@@ -87,10 +87,10 @@ App.add({
   sum: '什麼是演算法、生活中哪裡用得到。先認識幾個名字，後面每一章都會再遇到',
   tags: ['演算法定義', '桶子排序', '生活應用'],
   notes: [
-    { t: '什麼是演算法', h: ul(['韋氏辭典：在<b>有限步驟</b>內解決數學問題的程序', '計算機科學：計算的具體步驟，用在計算、資料處理、自動推理', '簡單說：解決某個問題的一組<b>有限</b>運算規則，有明確的輸入和輸出', '可以用文字、流程圖或虛擬碼表示']) },
+    { t: '什麼是演算法<span class="en">What Is an Algorithm</span>', h: ul(['韋氏辭典：在<b>有限步驟</b>內解決數學問題的程序<span class="en">procedure</span>', '計算機科學：計算的具體步驟，用在計算、資料處理、自動推理', '簡單說：解決某個問題的一組<b>有限</b>運算規則，有明確的輸入<span class="en">input</span>和輸出<span class="en">output</span>', '可以用文字、流程圖<span class="en">flowchart</span>或虛擬碼<span class="en">pseudocode</span>表示']) },
     { t: '為什麼要學', h: ul(['節省<b>時間</b>、<b>空間</b>或<b>成本</b>', '提升生活品質：導航（Dijkstra）、搜尋引擎（字串比對）']) },
-    { t: '生活中的演算法：到書局買書', h: ul(['未整理的購書清單 → 看到就拿：<b>貪婪演算法</b>', '先依類別整理清單：<b>桶子排序 bucket sort</b>', '走最短路線逛完書局：<b>旅行推銷員問題 TSP</b>', '書籍打包宅配：<b>裝箱問題</b>（First Fit、動態規劃）', '發票對獎：<b>搜尋演算法</b>；登記成績：桶子排序']) },
-    { t: '最常用的：排序演算法', h: ul(['依身高排座位、成績排名', '氣泡、插入、選擇、交換（Θ(n²) 家族）', '合併、快速、堆積（Θ(n lg n) 家族）', '計數、基數、桶子（不用比較的排序）']) + '<p class="note-src">這些在 Ch 2、Ch 7 會詳細分析</p>' },
+    { t: '生活中的演算法：到書局買書', h: ul(['未整理的購書清單 → 看到就拿：<b>貪婪演算法<span class="en">greedy algorithm</span></b>', '先依類別整理清單：<b>桶子排序 bucket sort</b>', '走最短路線逛完書局：<b>旅行推銷員問題 TSP</b>', '書籍打包宅配：<b>裝箱問題<span class="en">bin packing problem</span></b>（First Fit、動態規劃<span class="en">dynamic programming</span>）', '發票對獎：<b>搜尋演算法<span class="en">searching algorithm</span></b>；登記成績：桶子排序']) },
+    { t: '最常用的：排序演算法', h: ul(['依身高排座位、成績排名', '氣泡<span class="en">bubble</span>、插入<span class="en">insertion</span>、選擇<span class="en">selection</span>、交換<span class="en">exchange</span>（Θ(n²) 家族）', '合併<span class="en">merge</span>、快速<span class="en">quick</span>、堆積<span class="en">heap</span>（Θ(n lg n) 家族）', '計數<span class="en">counting</span>、基數<span class="en">radix</span>、桶子（不用比較的排序）']) + '<p class="note-src">這些在 Ch 2、Ch 7 會詳細分析</p>' },
   ],
   viz: [Z.bucket],
   quiz: [
@@ -108,15 +108,15 @@ App.add({
   sum: '用「基本運算做了幾次」來衡量演算法，再用 O、Ω、Θ 把複雜度函數分類',
   tags: ['循序搜尋', '二元搜尋', '費氏數列', 'big O', 'Θ', '時間複雜度'],
   notes: [
-    { t: '問題、實例、解', h: ul(['<b>problem</b>：要回答的問題，例如「x 在不在 S 裡」', '<b>parameter</b>：問題中沒給值的變數（S、n、x）', '<b>instance</b>：給定一組參數值，例如 S = [10,7,11,5,13,8]、x = 5', '<b>solution</b>：這個實例的答案（yes）', '演算法要對<b>每一個</b>實例都能產生解']) },
-    { t: '循序 vs 二元搜尋', h: ul(['循序搜尋：從頭比到尾，W(n) = n，B(n) = 1', '二元搜尋：陣列要<b>已排序</b>，每次跟中間比、丟掉一半', '二元搜尋 W(n) = ⌊lg n⌋ + 1', 'n = 32 且 x 不在：循序 32 次、二元 6 次', 'n = 4,294,967,296：循序 40 多億次、二元只要 33 次']) },
-    { t: '費氏數列：遞迴為什麼慢', h: ul(['遞迴版（1.6）：F(n) = F(n−1) + F(n−2)，同一項被算很多次', '定理 1.1：遞迴樹節點數 T(n) > 2<sup>n/2</sup>（數學歸納法證明）', '迭代版（1.7）：存進陣列，只算 n + 1 項', '二元搜尋、遞迴費氏 → Ch 2 Divide-and-Conquer；迭代費氏 → Ch 3 DP']) },
-    { t: '時間複雜度分析', h: ul(['<b>基本運算</b>：總工作量大致和它的執行次數成正比的指令（例如比較）', '<b>輸入大小</b>：例如陣列的項目數 n', '<b>T(n)</b> every-case：每個大小 n 的實例都做一樣多次（陣列加總 T(n) = n）', '做不到 every-case 時分析 <b>W(n)</b> 最差、<b>A(n)</b> 平均、<b>B(n)</b> 最佳', '循序搜尋 A(n)：x 一定在 → (n+1)/2；不一定在（機率 p）→ n(1 − p/2) + p/2']) },
+    { t: '問題、實例、解<span class="en">Problem, Instance, Solution</span>', h: ul(['<b>problem</b>：要回答的問題，例如「x 在不在 S 裡」', '<b>parameter</b>：問題中沒給值的變數（S、n、x）', '<b>instance</b>：給定一組參數值，例如 S = [10,7,11,5,13,8]、x = 5', '<b>solution</b>：這個實例的答案（yes）', '演算法要對<b>每一個</b>實例都能產生解']) },
+    { t: '循序 vs 二元搜尋<span class="en">Sequential vs. Binary Search</span>', h: ul(['循序搜尋<span class="en">sequential search</span>：從頭比到尾，W(n) = n，B(n) = 1', '二元搜尋<span class="en">binary search</span>：陣列要<b>已排序<span class="en">sorted</span></b>，每次跟中間比、丟掉一半', '二元搜尋 W(n) = ⌊lg n⌋ + 1', 'n = 32 且 x 不在：循序 32 次、二元 6 次', 'n = 4,294,967,296：循序 40 多億次、二元只要 33 次']) },
+    { t: '費氏數列：遞迴為什麼慢<span class="en">Fibonacci Sequence</span>', h: ul(['遞迴版<span class="en">recursive version</span>（1.6）：F(n) = F(n−1) + F(n−2)，同一項被算很多次', '定理 1.1：遞迴樹<span class="en">recursion tree</span>節點數 T(n) > 2<sup>n/2</sup>（數學歸納法<span class="en">mathematical induction</span>證明）', '迭代版<span class="en">iterative version</span>（1.7）：存進陣列，只算 n + 1 項', '二元搜尋、遞迴費氏 → Ch 2 Divide-and-Conquer；迭代費氏 → Ch 3 DP']) },
+    { t: '時間複雜度分析<span class="en">Time Complexity Analysis</span>', h: ul(['<b>基本運算<span class="en">basic operation</span></b>：總工作量大致和它的執行次數成正比的指令（例如比較）', '<b>輸入大小<span class="en">input size</span></b>：例如陣列的項目數 n', '<b>T(n)</b> every-case：每個大小 n 的實例都做一樣多次（陣列加總 T(n) = n）', '做不到 every-case 時分析 <b>W(n)</b> 最差<span class="en">worst-case</span>、<b>A(n)</b> 平均<span class="en">average-case</span>、<b>B(n)</b> 最佳<span class="en">best-case</span>', '循序搜尋 A(n)：x 一定在 → (n+1)/2；不一定在（機率 p）→ n(1 − p/2) + p/2']) },
     { t: 'O、Ω、Θ、o 的定義', wide: 1, h: fm(`g(n) ∈ O(f(n))  ⇔ 存在 c > 0、N ≥ 0，使所有 n ≥ N 都有 g(n) ≤ c·f(n)    上界
 g(n) ∈ Ω(f(n))  ⇔ 存在 c > 0、N ≥ 0，使所有 n ≥ N 都有 g(n) ≥ c·f(n)    下界
 Θ(f(n)) = O(f(n)) ∩ Ω(f(n))                                        同階
-g(n) ∈ o(f(n))  ⇔ 對「每一個」c > 0 都存在 N，使 n ≥ N 時 g(n) ≤ c·f(n)  嚴格比較小`) + ul(['例：n² + 10n ∈ O(n²)，取 c = 2、N = 10 或 c = 11、N = 1', '例：5n² ∈ Ω(n²)，取 c = 1、N = 0', '丟掉低次項、丟掉常數：0.1n³ + 10n² + 5n + 25 ∈ Θ(n³)']) },
-    { t: '階的性質', wide: 1, h: ul(['g ∈ O(f) ⇔ f ∈ Ω(g)；g ∈ Θ(f) ⇔ f ∈ Θ(g)', 'a, b > 1 時 log<sub>a</sub>n ∈ Θ(log<sub>b</sub>n)：所有對數都同一類，寫 Θ(lg n)', 'b > a > 0 時 aⁿ ∈ o(bⁿ)：不同底的指數<b>不同類</b>', 'aⁿ ∈ o(n!)：階乘比任何指數都差', '順序：Θ(lg n) &lt; Θ(n) &lt; Θ(n lg n) &lt; Θ(n²) &lt; Θ(nʲ) &lt; Θ(nᵏ) &lt; Θ(aⁿ) &lt; Θ(bⁿ) &lt; Θ(n!)（k &gt; j &gt; 2、b &gt; a &gt; 1）', '要處理超大輸入，至少要 Θ(n lg n) 或更好', '算不出精確 T(n) 時：分別證 O(f) 和 Ω(f) 就能得到 Θ(f)']) },
+g(n) ∈ o(f(n))  ⇔ 對「每一個」c > 0 都存在 N，使 n ≥ N 時 g(n) ≤ c·f(n)  嚴格比較小`) + ul(['例：n² + 10n ∈ O(n²)，取 c = 2、N = 10 或 c = 11、N = 1', '例：5n² ∈ Ω(n²)，取 c = 1、N = 0', '丟掉低次項<span class="en">low-order terms</span>、丟掉常數<span class="en">constant</span>：0.1n³ + 10n² + 5n + 25 ∈ Θ(n³)']) },
+    { t: '階的性質<span class="en">Properties of Order</span>', wide: 1, h: ul(['g ∈ O(f) ⇔ f ∈ Ω(g)；g ∈ Θ(f) ⇔ f ∈ Θ(g)', 'a, b > 1 時 log<sub>a</sub>n ∈ Θ(log<sub>b</sub>n)：所有對數<span class="en">logarithm</span>都同一類，寫 Θ(lg n)', 'b > a > 0 時 aⁿ ∈ o(bⁿ)：不同底的指數<span class="en">exponential</span><b>不同類</b>', 'aⁿ ∈ o(n!)：階乘<span class="en">factorial</span>比任何指數都差', '順序：Θ(lg n) &lt; Θ(n) &lt; Θ(n lg n) &lt; Θ(n²) &lt; Θ(nʲ) &lt; Θ(nᵏ) &lt; Θ(aⁿ) &lt; Θ(bⁿ) &lt; Θ(n!)（k &gt; j &gt; 2、b &gt; a &gt; 1）', '要處理超大輸入，至少要 Θ(n lg n) 或更好', '算不出精確 T(n) 時：分別證 O(f) 和 Ω(f) 就能得到 Θ(f)']) },
   ],
   viz: [Z.search, Z.fib, Z.growth, Z.bigO],
   quiz: [
@@ -140,18 +140,18 @@ App.add({
   sum: '把大問題切成同類型的小問題，遞迴解完再合併；由上而下 top-down',
   tags: ['二元搜尋', '合併排序', '快速排序', 'Strassen', '大整數乘法', '門檻值'],
   notes: [
-    { t: '核心概念', h: ul(['1805 年拿破崙在奧斯特里茲把聯軍切成兩半各個擊破', '<b>Divide</b>：切成一個或多個較小的實例', '<b>Conquer</b>：遞迴解每個小實例（夠小就直接解）', '<b>Combine</b>：必要時合併小實例的解', '二元搜尋不需要合併；合併排序需要合併']) },
-    { t: '二元搜尋（演算法 2.1）', h: ul(['跟中間項比較，等於就結束；小於往左、大於往右遞迴', '遞迴版是 tail recursion，堆疊深度最多 lg n + 1', '迭代版不用維護堆疊，執行比較快', 'W(n) = W(n/2) + 1 → <b>⌊lg n⌋ + 1</b>']) },
-    { t: '合併排序（演算法 2.2、2.4）', h: ul(['切成兩個 n/2 的子陣列 → 各自排序 → merge', 'merge 最差比較 <b>h + m − 1</b> 次（例 h = 5、m = 6 → 10 次）', 'W(n) = 2W(n/2) + n − 1 → <b>n lg n − (n − 1)</b> ∈ Θ(n lg n)', '需要額外陣列；2.4 是減少額外空間的版本']) },
-    { t: '快速排序（演算法 2.6）', h: ul(['挑樞紐 pivot（通常第一個），左邊 ≤ pivot、右邊 > pivot', 'partition 一次：T(n) = n − 1 次比較', '最差（已排好）：W(n) = W(n−1) + n − 1 = <b>n(n−1)/2</b>', '平均：A(n) ≈ <b>1.38 n lg n</b>，實務上通常最快']) },
-    { t: 'Strassen 矩陣相乘', h: ul(['標準方法：n³ 次乘法', '2×2 時標準法要 8 次乘法、4 次加法；Strassen 用 <b>7 次乘法</b>、18 次加減', '遞迴：T(n) = 7T(n/2) → <b>Θ(n<sup>lg 7</sup>) ≈ Θ(n<sup>2.81</sup>)</b>', '矩陣夠小時改用標準方法（門檻值）']) + fm(`m1 = (a11 + a22)(b11 + b22)   m5 = (a11 + a12) b22
+    { t: '核心概念<span class="en">Divide-and-Conquer Approach</span>', h: ul(['1805 年拿破崙在奧斯特里茲把聯軍切成兩半各個擊破<span class="en">divide-and-conquer</span>', '<b>Divide</b>：切成一個或多個較小的實例<span class="en">instance</span>', '<b>Conquer</b>：遞迴<span class="en">recursion</span>解每個小實例（夠小就直接解）', '<b>Combine</b>：必要時合併小實例的解', '二元搜尋不需要合併；合併排序需要合併']) },
+    { t: '二元搜尋（演算法 2.1）<span class="en">Binary Search</span>', h: ul(['跟中間項<span class="en">middle item</span>比較，等於就結束；小於往左、大於往右遞迴', '遞迴版是 tail recursion，堆疊<span class="en">stack</span>深度最多 lg n + 1', '迭代版<span class="en">iterative version</span>不用維護堆疊，執行比較快', 'W(n) = W(n/2) + 1 → <b>⌊lg n⌋ + 1</b>']) },
+    { t: '合併排序（演算法 2.2、2.4）<span class="en">Mergesort</span>', h: ul(['切成兩個 n/2 的子陣列<span class="en">subarray</span> → 各自排序 → merge', 'merge 最差比較 <b>h + m − 1</b> 次（例 h = 5、m = 6 → 10 次）', 'W(n) = 2W(n/2) + n − 1 → <b>n lg n − (n − 1)</b> ∈ Θ(n lg n)', '需要額外陣列<span class="en">extra array</span>；2.4 是減少額外空間的版本']) },
+    { t: '快速排序（演算法 2.6）<span class="en">Quicksort</span>', h: ul(['挑樞紐 pivot（通常第一個），左邊 ≤ pivot、右邊 > pivot', 'partition 一次：T(n) = n − 1 次比較', '最差（已排好<span class="en">already sorted</span>）：W(n) = W(n−1) + n − 1 = <b>n(n−1)/2</b>', '平均：A(n) ≈ <b>1.38 n lg n</b>，實務上通常最快']) },
+    { t: 'Strassen 矩陣相乘<span class="en">Matrix Multiplication</span>', h: ul(['標準方法<span class="en">standard method</span>：n³ 次乘法<span class="en">multiplication</span>', '2×2 時標準法要 8 次乘法、4 次加法<span class="en">addition</span>；Strassen 用 <b>7 次乘法</b>、18 次加減', '遞迴：T(n) = 7T(n/2) → <b>Θ(n<sup>lg 7</sup>) ≈ Θ(n<sup>2.81</sup>)</b>', '矩陣<span class="en">matrix</span>夠小時改用標準方法（門檻值<span class="en">threshold</span>）']) + fm(`m1 = (a11 + a22)(b11 + b22)   m5 = (a11 + a12) b22
 m2 = (a21 + a22) b11           m6 = (a21 − a11)(b11 + b12)
 m3 = a11 (b12 − b22)           m7 = (a12 − a22)(b21 + b22)
 m4 = a22 (b21 − b11)
 c11 = m1 + m4 − m5 + m7   c12 = m3 + m5
 c21 = m2 + m4             c22 = m1 + m3 − m2 + m6`) },
-    { t: '大整數計算', h: ul(['加減法：一個 for 迴圈，線性時間（注意進位）', '乘法：u = x·10ᵐ + y、v = w·10ᵐ + z', 'uv = xw·10²ᵐ + (xz + wy)·10ᵐ + yz：4 次遞迴 → Θ(n²)', '改良：r = (x+y)(w+z)，xz + wy = r − xw − yz → <b>3 次</b> → Θ(n<sup>1.58</sup>)', '投影片提醒：中文課本這裡有錯，應為 prod(x,z) + prod(w,y)']) },
-    { t: '門檻值與不適用的情況', wide: 1, h: ul(['<b>最佳門檻值</b>：實例比它小時，改用其他演算法至少一樣快 → 停止切割', '不要用 D&C 的情況 1：大小 n 被切成兩個以上大小<b>接近 n</b> 的實例 → 指數時間（例：遞迴費氏）', '不要用 D&C 的情況 2：大小 n 被切成約 <b>n 個</b>大小 n/c 的實例 → n<sup>Θ(lg n)</sup>']) },
+    { t: '大整數計算<span class="en">Arithmetic with Large Integers</span>', h: ul(['加減法<span class="en">addition / subtraction</span>：一個 for 迴圈，線性時間<span class="en">linear time</span>（注意進位<span class="en">carry</span>）', '乘法：u = x·10ᵐ + y、v = w·10ᵐ + z', 'uv = xw·10²ᵐ + (xz + wy)·10ᵐ + yz：4 次遞迴 → Θ(n²)', '改良：r = (x+y)(w+z)，xz + wy = r − xw − yz → <b>3 次</b> → Θ(n<sup>1.58</sup>)', '投影片提醒：中文課本這裡有錯，應為 prod(x,z) + prod(w,y)']) },
+    { t: '門檻值與不適用的情況<span class="en">Determining Thresholds</span>', wide: 1, h: ul(['<b>最佳門檻值<span class="en">optimal threshold value</span></b>：實例比它小時，改用其他演算法至少一樣快 → 停止切割', '不要用 D&C 的情況 1：大小 n 被切成兩個以上大小<b>接近 n</b> 的實例 → 指數時間<span class="en">exponential time</span>（例：遞迴費氏<span class="en">recursive Fibonacci</span>）', '不要用 D&C 的情況 2：大小 n 被切成約 <b>n 個</b>大小 n/c 的實例 → n<sup>Θ(lg n)</sup>']) },
   ],
   viz: [Z.mergesort, Z.quicksort, Z.bigint],
   quiz: [
@@ -176,17 +176,17 @@ App.add({
   sum: '一樣切成小問題，但由下而上 bottom-up 先算小的、存在陣列裡，避免重算',
   tags: ['二項式係數', 'Floyd', 'Dijkstra', '連續矩陣相乘', '最佳二元搜尋樹', 'TSP', '序列對齊'],
   notes: [
-    { t: 'DP vs Divide-and-Conquer', h: ul(['相同：都把問題切成較小、性質相同的子問題', 'D&C：<b>top-down</b>，子問題互不相關時好用，會盲目重算', 'DP：<b>bottom-up</b>，先算小的存進陣列', '步驟：① 建立遞迴關係 ② 由小到大填表', 'D&C 沒效率時（子問題重疊）就改用 DP']) },
-    { t: '二項式係數', h: fm(`C(n,k) = C(n−1,k−1) + C(n−1,k)   0 < k < n
+    { t: 'DP vs Divide-and-Conquer', h: ul(['相同：都把問題切成較小、性質相同的子問題<span class="en">subproblem</span>', 'D&C：<b>top-down</b>，子問題互不相關時好用，會盲目重算', 'DP：<b>bottom-up</b>，先算小的存進陣列<span class="en">array</span>', '步驟：① 建立遞迴關係<span class="en">recurrence relation</span> ② 由小到大填表', 'D&C 沒效率時（子問題重疊<span class="en">overlapping subproblems</span>）就改用 DP']) },
+    { t: '二項式係數<span class="en">Binomial Coefficient</span>', h: fm(`C(n,k) = C(n−1,k−1) + C(n−1,k)   0 < k < n
 C(n,k) = 1                        k = 0 或 k = n`) + ul(['遞迴版（3.1）要算 2·C(n,k) − 1 項', 'DP 版（3.2）用巴斯卡三角形 B[i][j]，j 只要到 min(i, k)', '次數 (2n − k + 2)(k + 1)/2 ∈ <b>Θ(nk)</b>']) },
-    { t: '圖形基礎', h: ul(['G = (V, E)；無向邊 (a, b)、有向邊 &lt;a, b&gt;', '加權圖：每條邊有 weight', 'path、cycle、simple path（點不重複）', '路徑長度：非加權 = 邊數；加權 = 權重總和', '最佳化問題：候選解很多，挑值最好的']) },
-    { t: 'Dijkstra 與 Floyd', h: ul(['Dijkstra：單一起點，Dist / Prior / Decided 三個陣列', '每次挑未決定且 Dist 最小的點，用它更新鄰居', 'Floyd：每一對點，D<sup>(k)</sup>[i][j] = min(D<sup>(k−1)</sup>[i][j], D<sup>(k−1)</sup>[i][k] + D<sup>(k−1)</sup>[k][j])', 'Floyd 用 P[i][j] 記中間點，遞迴印出路徑', 'Floyd 時間 <b>Θ(n³)</b>']) },
-    { t: '最佳化原則 Principle of Optimality', h: ul(['問題的最佳解裡，所有子問題的解也必須是最佳的', '最短路徑<b>符合</b>：v1→v2→v4 最短，則 v1→v2 也最短', '最長簡單路徑<b>不符合</b>：子路徑不一定最長', '要用 DP 解最佳化問題，先確認符合這個原則']) },
-    { t: '連續矩陣相乘', h: fm(`M[i][j] = min { M[i][k] + M[k+1][j] + d(i−1)·d(k)·d(j) }   i ≤ k ≤ j−1
-M[i][i] = 0`) + ul(['A(i×j) × B(j×k) 需要 i·j·k 次乘法', '暴力法：順序數是 Catalan 數，指數時間', '一條對角線一條對角線填，P[i][j] 記最好的 k', '時間 <b>Θ(n³)</b>；投影片範例 d = 5,2,3,4,6,7,8 → 348']) },
-    { t: '樹與最佳二元搜尋樹', h: ul(['樹：沒有環路的連通圖；rooted tree 有樹根', 'BST：左子樹 &lt; 節點 &lt; 右子樹', '平均搜尋時間 = Σ c<sub>i</sub>·p<sub>i</sub>（c = 深度 + 1）', '例：p = 0.7, 0.2, 0.1 的 5 種樹，最好的是 1.4', 'A[i][j] = min<sub>k</sub>(A[i][k−1] + A[k+1][j]) + Σp，A[i][i] = p<sub>i</sub>', '時間 <b>Θ(n³)</b>']) },
-    { t: 'TSP（售貨員旅行問題）', h: ul(['從 v1 出發，每個點剛好一次再回 v1 → Hamiltonian circuit', '暴力法 (n−1)! 種', 'D[v<sub>i</sub>][A] = min<sub>v<sub>j</sub>∈A</sub>(W[i][j] + D[v<sub>j</sub>][A − {v<sub>j</sub>}])', 'D[v<sub>i</sub>][∅] = W[i][1]', '時間 <b>Θ(n²·2ⁿ)</b>，仍是指數，但比 (n−1)! 好很多']) },
-    { t: '序列對齊', wide: 1, h: ul(['DNA 由 A、G、C、T 組成，比較同源序列估計演化距離', '不匹配罰 1、gap 罰 2，找總罰分最小的對齊', 'opt(i, j) = min(opt(i+1, j+1) + penalty, opt(i+1, j) + 2, opt(i, j+1) + 2)', '邊界 opt(m, j) = 2(n − j)、opt(i, n) = 2(m − i)', '時間 <b>Θ(mn)</b>，範例 AACAGTTACC / TAAGGTCA 最小罰分 7']) },
+    { t: '圖形基礎<span class="en">Graph Basics</span>', h: ul(['G = (V, E)；無向邊<span class="en">undirected edge</span> (a, b)、有向邊<span class="en">directed edge</span> &lt;a, b&gt;', '加權圖<span class="en">weighted graph</span>：每條邊有 weight', 'path、cycle、simple path（點不重複）', '路徑長度<span class="en">path length</span>：非加權 = 邊數；加權 = 權重總和', '最佳化問題<span class="en">optimization problem</span>：候選解<span class="en">candidate solution</span>很多，挑值最好的']) },
+    { t: 'Dijkstra 與 Floyd', h: ul(['Dijkstra：單一起點<span class="en">single-source</span>，Dist / Prior / Decided 三個陣列', '每次挑未決定且 Dist 最小的點，用它更新鄰居', 'Floyd：每一對點<span class="en">all-pairs</span>，D<sup>(k)</sup>[i][j] = min(D<sup>(k−1)</sup>[i][j], D<sup>(k−1)</sup>[i][k] + D<sup>(k−1)</sup>[k][j])', 'Floyd 用 P[i][j] 記中間點<span class="en">intermediate vertex</span>，遞迴印出路徑', 'Floyd 時間 <b>Θ(n³)</b>']) },
+    { t: '最佳化原則 Principle of Optimality', h: ul(['問題的最佳解裡，所有子問題的解也必須是最佳的', '最短路徑<span class="en">shortest path</span><b>符合</b>：v1→v2→v4 最短，則 v1→v2 也最短', '最長簡單路徑<span class="en">longest simple path</span><b>不符合</b>：子路徑<span class="en">subpath</span>不一定最長', '要用 DP 解最佳化問題，先確認符合這個原則']) },
+    { t: '連續矩陣相乘<span class="en">Chained Matrix Multiplication</span>', h: fm(`M[i][j] = min { M[i][k] + M[k+1][j] + d(i−1)·d(k)·d(j) }   i ≤ k ≤ j−1
+M[i][i] = 0`) + ul(['A(i×j) × B(j×k) 需要 i·j·k 次乘法', '暴力法<span class="en">brute-force</span>：順序數是 Catalan 數，指數時間<span class="en">exponential time</span>', '一條對角線一條對角線填，P[i][j] 記最好的 k', '時間 <b>Θ(n³)</b>；投影片範例 d = 5,2,3,4,6,7,8 → 348']) },
+    { t: '樹與最佳二元搜尋樹<span class="en">Optimal Binary Search Trees</span>', h: ul(['樹：沒有環路的連通圖<span class="en">connected graph</span>；rooted tree 有樹根<span class="en">root</span>', 'BST：左子樹<span class="en">left subtree</span> &lt; 節點 &lt; 右子樹<span class="en">right subtree</span>', '平均搜尋時間<span class="en">average search time</span> = Σ c<sub>i</sub>·p<sub>i</sub>（c = 深度<span class="en">depth</span> + 1）', '例：p = 0.7, 0.2, 0.1 的 5 種樹，最好的是 1.4', 'A[i][j] = min<sub>k</sub>(A[i][k−1] + A[k+1][j]) + Σp，A[i][i] = p<sub>i</sub>', '時間 <b>Θ(n³)</b>']) },
+    { t: 'TSP（售貨員旅行問題）<span class="en">Traveling Salesperson Problem</span>', h: ul(['從 v1 出發，每個點剛好一次再回 v1 → Hamiltonian circuit', '暴力法 (n−1)! 種', 'D[v<sub>i</sub>][A] = min<sub>v<sub>j</sub>∈A</sub>(W[i][j] + D[v<sub>j</sub>][A − {v<sub>j</sub>}])', 'D[v<sub>i</sub>][∅] = W[i][1]', '時間 <b>Θ(n²·2ⁿ)</b>，仍是指數，但比 (n−1)! 好很多']) },
+    { t: '序列對齊<span class="en">Sequence Alignment</span>', wide: 1, h: ul(['DNA 由 A、G、C、T 組成，比較同源序列<span class="en">homologous sequences</span>估計演化距離<span class="en">evolutionary distance</span>', '不匹配<span class="en">mismatch</span>罰 1、gap 罰 2，找總罰分<span class="en">total penalty</span>最小的對齊', 'opt(i, j) = min(opt(i+1, j+1) + penalty, opt(i+1, j) + 2, opt(i, j+1) + 2)', '邊界<span class="en">boundary condition</span> opt(m, j) = 2(n − j)、opt(i, n) = 2(m − i)', '時間 <b>Θ(mn)</b>，範例 AACAGTTACC / TAAGGTCA 最小罰分 7']) },
   ],
   viz: [Z.binom, Z.dijkstra, Z.floyd, Z.chain, Z.obst, Z.tspdp, Z.align],
   quiz: [
@@ -211,13 +211,13 @@ App.add({
   sum: '每一步都挑「當下看起來最好」的，不回頭；簡單又快，但要證明它真的會得到最佳解',
   tags: ['找錢', 'Prim', 'Kruskal', 'Dijkstra', '排程', '霍夫曼', '背包'],
   notes: [
-    { t: '貪婪的精神', h: ul(['小氣財神：每天賺最多金幣，不想前因後果', '每一步決定跟之前、之後的決定無關，不用切割問題', '步驟：選擇程序 → 可行性檢查 → 解答檢查', '<b>不保證</b>得到最佳解：找 16 分，硬幣 1、5、10、12 → 貪婪 12+1+1+1+1（5 枚），最佳 10+5+1（3 枚）']) },
-    { t: '最小生成樹 MST', h: ul(['生成樹：連通、包含所有點、n − 1 條邊、無環', 'MST：權重總和最小的生成樹（可能不只一棵）', '<b>Prim</b>：從一點出發，每次加「一端在樹內、一端在樹外」的最小邊，Θ(n²)', '<b>Kruskal</b>：邊由小到大，會成環就丟掉（disjoint set），Θ(m lg m)', '稠密圖（m ≈ n²）用 Prim；稀疏圖（m ≈ n）用 Kruskal']) },
+    { t: '貪婪的精神<span class="en">The Greedy Approach</span>', h: ul(['小氣財神：每天賺最多金幣，不想前因後果', '每一步決定跟之前、之後的決定無關，不用切割問題', '步驟：選擇程序<span class="en">selection procedure</span> → 可行性檢查<span class="en">feasibility check</span> → 解答檢查<span class="en">solution check</span>', '<b>不保證</b>得到最佳解<span class="en">optimal solution</span>：找 16 分，硬幣 1、5、10、12 → 貪婪 12+1+1+1+1（5 枚），最佳 10+5+1（3 枚）']) },
+    { t: '最小生成樹 MST<span class="en">Minimum Spanning Tree</span>', h: ul(['生成樹<span class="en">spanning tree</span>：連通、包含所有點、n − 1 條邊、無環', 'MST：權重<span class="en">weight</span>總和最小的生成樹（可能不只一棵）', '<b>Prim</b>：從一點出發，每次加「一端在樹內、一端在樹外」的最小邊，Θ(n²)', '<b>Kruskal</b>：邊由小到大，會成環就丟掉（disjoint set），Θ(m lg m)', '稠密圖<span class="en">dense graph</span>（m ≈ n²）用 Prim；稀疏圖<span class="en">sparse graph</span>（m ≈ n）用 Kruskal']) },
     { t: 'Dijkstra（貪婪觀點）', h: ul(['每次把「目前最近」的點加入已決定集合 Y', 'touch[i]、length[i] 兩個陣列', '兩層迴圈各 n − 1 次 → Θ(n²)', '<b>權重不能是負的</b>，否則貪婪選擇會錯']) },
-    { t: '排程', h: ul(['最小化總系統時間（等待 + 服務）：照服務時間<b>由小到大</b>（定理 4.3）', '例 t = 5, 10, 4：[3,1,2] = 4 + 9 + 19 = 32 最小', '有截止期限：每個工作一單位時間，截止前做完才有利潤', '照利潤由大到小，只要集合仍「可行」就加入', '可行的判斷：照截止期限排序後，第 k 個工作截止 ≥ k']) },
-    { t: '霍夫曼編碼', h: ul(['前置碼 prefix code：沒有字碼是別人的開頭，可以用二元樹表示', '加權外部路徑長 WE 最小的樹 = Huffman 樹', '每次拿頻率最小的兩棵合併，直到剩一棵', '例 a16 b5 c12 d17 e10 f25：固定長度 255 bits、霍夫曼 212 bits', '用 heap 實作 Θ(n lg n)']) },
-    { t: '背包問題', h: ul(['<b>0-1 背包</b>：物品不能切。照 p/w 貪婪<b>不一定</b>最佳', '例 w = 5,10,20、p = 50,60,140、W = 30：貪婪拿 1、3 得 190；最佳拿 2、3 得 200', '0-1 用 DP：P[i][w] = max(P[i−1][w], p<sub>i</sub> + P[i−1][w − w<sub>i</sub>])，Θ(nW)', '<b>Fractional 背包</b>：可以切，照 p/w 貪婪<b>保證</b>最佳 → 220']) },
-    { t: '貪婪 vs DP', wide: 1, h: ul(['兩者都用在最佳化問題', '貪婪：一次決定、不回頭，通常比較快，但要證明正確（例如 MST 的定理 4.1、4.2）', 'DP：考慮所有子問題，一定得到最佳（只要符合最佳化原則），但比較慢、比較耗空間', '同樣是背包：fractional 用貪婪、0-1 用 DP']) },
+    { t: '排程<span class="en">Scheduling</span>', h: ul(['最小化總系統時間<span class="en">total time in the system</span>（等待 + 服務）：照服務時間<span class="en">service time</span><b>由小到大</b>（定理 4.3）', '例 t = 5, 10, 4：[3,1,2] = 4 + 9 + 19 = 32 最小', '有截止期限<span class="en">deadline</span>：每個工作一單位時間，截止前做完才有利潤<span class="en">profit</span>', '照利潤由大到小，只要集合仍「可行」就加入', '可行的判斷：照截止期限排序後，第 k 個工作截止 ≥ k']) },
+    { t: '霍夫曼編碼<span class="en">Huffman Code</span>', h: ul(['前置碼 prefix code：沒有字碼是別人的開頭，可以用二元樹<span class="en">binary tree</span>表示', '加權外部路徑長<span class="en">weighted external path length</span> WE 最小的樹 = Huffman 樹', '每次拿頻率<span class="en">frequency</span>最小的兩棵合併，直到剩一棵', '例 a16 b5 c12 d17 e10 f25：固定長度<span class="en">fixed-length</span> 255 bits、霍夫曼 212 bits', '用 heap 實作 Θ(n lg n)']) },
+    { t: '背包問題<span class="en">Knapsack Problem</span>', h: ul(['<b>0-1 背包</b>：物品<span class="en">item</span>不能切。照 p/w 貪婪<b>不一定</b>最佳', '例 w = 5,10,20、p = 50,60,140、W = 30：貪婪拿 1、3 得 190；最佳拿 2、3 得 200', '0-1 用 DP：P[i][w] = max(P[i−1][w], p<sub>i</sub> + P[i−1][w − w<sub>i</sub>])，Θ(nW)', '<b>Fractional 背包</b>：可以切，照 p/w 貪婪<b>保證</b>最佳 → 220']) },
+    { t: '貪婪 vs DP', wide: 1, h: ul(['兩者都用在最佳化問題<span class="en">optimization problem</span>', '貪婪：一次決定、不回頭，通常比較快，但要證明正確（例如 MST 的定理 4.1、4.2）', 'DP：考慮所有子問題，一定得到最佳（只要符合最佳化原則），但比較慢、比較耗空間', '同樣是背包：fractional 用貪婪、0-1 用 DP']) },
   ],
   viz: [Z.coins, Z.prim, Z.kruskal, Z.dijkstra, Z.deadline, Z.huffman, Z.knap],
   quiz: [
@@ -241,12 +241,12 @@ App.add({
   sum: '在狀態空間樹上做 DFS，發現走不下去（non-promising）就退回上一層，換下一個選擇',
   tags: ['DFS', 'n 皇后', 'Sum-of-Subsets', '圖形著色', '漢米爾頓迴路', '0-1 背包'],
   notes: [
-    { t: '回溯的概念', h: ul(['迷宮：走到死路就往回走', '狀態空間樹 state space tree：每個節點是一個部分解', '<b>DFS</b>（preorder）走訪，先往深處走', '<b>promising</b>：還可能得到解就繼續；<b>non-promising</b> 就剪掉（pruning）', '回溯 = DFS + 剪枝']) },
-    { t: 'n 皇后', h: ul(['每列放一個皇后，不能同行、同斜線', '同斜線檢查：|col(i) − col(k)| = i − k', '4 皇后的狀態空間樹有 1 + 4 + 16 + 64 + 256 = 341 個節點', '回溯只會檢查其中一小部分', '用 Monte Carlo 估計回溯會走的節點數']) },
-    { t: 'Sum-of-Subsets', h: ul(['從 w<sub>1</sub>…w<sub>n</sub> 中挑子集合使總和 = W', 'w 先由小到大排序', 'non-promising：weight + w<sub>i+1</sub> > W', '或 weight + total &lt; W（全部拿也不夠）', '例 w = 3,4,5,6、W = 13 → {3,4,6}']) },
-    { t: '圖形著色 m-Coloring', h: ul(['相鄰的點不能同色，問 m 種顏色夠不夠', '平面圖：地圖著色，<b>四色定理</b>', '照順序替點上色，跟鄰居撞色就換下一色', '狀態空間樹最多 1 + m + m² + … + mⁿ 個節點']) },
-    { t: '漢米爾頓迴路', h: ul(['從某點出發，每個點剛好經過一次再回來', '第 i 個點要跟第 i − 1 個點相鄰', '最後一個點要跟起點相鄰', '不能重複前面已經用過的點', '最差 (n − 1)! 等級']) },
-    { t: '0-1 背包（回溯）', h: ul(['左子樹拿、右子樹不拿', 'bound：目前 profit + 剩下的照 p/w 塞滿（最後一個可以切）', 'bound ≤ maxprofit 或超重 → non-promising', '比 DP 好的地方：不受 W 大小影響']) },
+    { t: '回溯的概念<span class="en">Backtracking Technique</span>', h: ul(['迷宮<span class="en">maze</span>：走到死路<span class="en">dead end</span>就往回走', '狀態空間樹 state space tree：每個節點是一個部分解<span class="en">partial solution</span>', '<b>DFS</b>（preorder）走訪，先往深處走', '<b>promising</b>：還可能得到解就繼續；<b>non-promising</b> 就剪掉（pruning）', '回溯 =<span class="en">backtracking</span> DFS + 剪枝']) },
+    { t: 'n 皇后<span class="en">n-Queens Problem</span>', h: ul(['每列放一個皇后<span class="en">queen</span>，不能同行、同斜線<span class="en">same diagonal</span>', '同斜線檢查：|col(i) − col(k)| = i − k', '4 皇后的狀態空間樹有 1 + 4 + 16 + 64 + 256 = 341 個節點', '回溯只會檢查其中一小部分', '用 Monte Carlo 估計回溯會走的節點數']) },
+    { t: 'Sum-of-Subsets', h: ul(['從 w<sub>1</sub>…w<sub>n</sub> 中挑子集合<span class="en">subset</span>使總和 = W', 'w 先由小到大排序', 'non-promising：weight + w<sub>i+1</sub> > W', '或 weight + total &lt; W（全部拿也不夠）', '例 w = 3,4,5,6、W = 13 → {3,4,6}']) },
+    { t: '圖形著色 m-Coloring', h: ul(['相鄰<span class="en">adjacent</span>的點不能同色，問 m 種顏色夠不夠', '平面圖<span class="en">planar graph</span>：地圖著色<span class="en">map coloring</span>，<b>四色定理<span class="en">Four Color Theorem</span></b>', '照順序替點上色，跟鄰居撞色就換下一色', '狀態空間樹最多 1 + m + m² + … + mⁿ 個節點']) },
+    { t: '漢米爾頓迴路<span class="en">Hamiltonian Circuits</span>', h: ul(['從某點出發，每個點剛好經過一次再回來', '第 i 個點要跟第 i − 1 個點相鄰', '最後一個點要跟起點<span class="en">starting vertex</span>相鄰', '不能重複前面已經用過的點', '最差 (n − 1)! 等級']) },
+    { t: '0-1 背包（回溯）<span class="en">0-1 Knapsack Problem</span>', h: ul(['左子樹拿、右子樹不拿', 'bound：目前 profit + 剩下的照 p/w 塞滿（最後一個可以切）', 'bound ≤ maxprofit 或超重 → non-promising', '比 DP 好的地方：不受 W 大小影響']) },
   ],
   viz: [Z.queens, Z.subsets, el => Z.coloring(el)],
   quiz: [
@@ -268,10 +268,10 @@ App.add({
   sum: '改良回溯：一樣用狀態空間樹和 bound 剪枝，但不限定 DFS，可以 BFS 或挑 bound 最好的先展開',
   tags: ['BFS', 'best-first', '0-1 背包', 'TSP', '假說推論'],
   notes: [
-    { t: '跟回溯比較', h: ul(['相同：都用狀態空間樹、都用 bound 判斷 promising', '不同：不限定走訪順序（回溯一定 DFS）', '只能用在<b>最佳化問題</b>（要有 bound 可以比）', '<b>BFS</b>：用 queue，一層一層展開', '<b>best-first</b>：用 priority queue，先展開 bound 最好的']) },
-    { t: '0-1 背包', h: ul(['節點記 profit、weight、bound', 'bound = profit + 剩下的照 p/w 塞滿，最後一個切開', '最大化：bound > maxprofit 才 promising', '取出佇列時要<b>再檢查一次</b>，因為 maxprofit 可能變大了', '課本例 w = 2,5,10,5、p = 40,30,50,10、W = 16 → 90']) },
-    { t: 'TSP', h: ul(['節點 = 部分旅程', 'bound（下界）= 已走長度 + 每個還要離開的點的最小出邊', '最小化：bound &lt; minlength 才 promising', '最差還是指數，但實際常常剪掉很多']) },
-    { t: '假說推論（診斷）', h: ul(['Bayesian network：症狀 → 最可能的疾病組合', '狀態空間樹：每層決定一個疾病有沒有', '用機率當 bound，best-first 找最可能的解釋']) },
+    { t: '跟回溯比較<span class="en">Branch-and-Bound vs. Backtracking</span>', h: ul(['相同：都用狀態空間樹<span class="en">state space tree</span>、都用 bound 判斷 promising', '不同：不限定走訪順序<span class="en">traversal order</span>（回溯一定 DFS）', '只能用在<b>最佳化問題<span class="en">optimization problem</span></b>（要有 bound 可以比）', '<b>BFS</b>：用 queue，一層一層展開', '<b>best-first</b>：用 priority queue，先展開 bound 最好的']) },
+    { t: '0-1 背包<span class="en">0-1 Knapsack Problem</span>', h: ul(['節點記 profit、weight、bound', 'bound = profit + 剩下的照 p/w 塞滿，最後一個切開', '最大化<span class="en">maximization</span>：bound > maxprofit 才 promising', '取出佇列時要<b>再檢查一次</b>，因為 maxprofit 可能變大了', '課本例 w = 2,5,10,5、p = 40,30,50,10、W = 16 → 90']) },
+    { t: 'TSP', h: ul(['節點 = 部分旅程<span class="en">partial tour</span>', 'bound（下界<span class="en">lower bound</span>）= 已走長度 + 每個還要離開的點的最小出邊<span class="en">minimum outgoing edge</span>', '最小化<span class="en">minimization</span>：bound &lt; minlength 才 promising', '最差還是指數，但實際常常剪掉很多']) },
+    { t: '假說推論（診斷）<span class="en">Abductive Inference (Diagnosis)</span>', h: ul(['Bayesian network：症狀<span class="en">symptom</span> → 最可能的疾病<span class="en">disease</span>組合', '狀態空間樹：每層決定一個疾病有沒有', '用機率<span class="en">probability</span>當 bound，best-first 找最可能的解釋']) },
   ],
   viz: [Z.bnb],
   quiz: [
@@ -291,13 +291,13 @@ App.add({
   sum: '不只看「這個演算法多快」，而是問「這個問題最快能多快」：比較式排序的下限是 Ω(n lg n)',
   tags: ['插入排序', '選擇排序', '堆積排序', '排序下限', '基數排序', '決策樹'],
   notes: [
-    { t: '計算複雜度是什麼', h: ul(['研究「所有解決某問題的演算法」的效率下限', '交換排序 n² → 插入排序 n² → 合併排序 n lg n', '問：能不能比 n lg n 更好？', '答：只用「比較」的話不行，下限 <b>Ω(n lg n)</b>']) },
-    { t: '插入排序 vs 選擇排序', h: ul(['插入：W(n) = n(n−1)/2，A(n) ≈ n²/4，已排好時 n − 1', '選擇：比較固定 n(n−1)/2，但交換只要 <b>n − 1</b> 次', '交換排序：比較 n(n−1)/2，交換最差也 n(n−1)/2', '記錄很大（搬移成本高）時選擇排序比較好']) },
-    { t: '每次比較最多消除一個逆序', h: ul(['逆序 inversion：i &lt; j 但 a[i] > a[j]', '最多 n(n−1)/2 個逆序，平均 n(n−1)/4', '每次比較只交換相鄰元素的演算法，至少要 <b>n(n−1)/4</b> 次', '所以要更快，必須一次消除多個逆序（例如合併、快速排序）']) },
-    { t: '排序特性', h: ul(['<b>in-place</b>：只用常數額外空間（插入、選擇、堆積、快速）', '<b>穩定 stable</b>：相同 key 保持原本順序（插入、合併、基數）', '合併排序要 Θ(n) 額外空間', '快速排序要 Θ(lg n) 的遞迴堆疊']) },
-    { t: '堆積排序 Heapsort', h: ul(['heap：完全二元樹，父節點 ≥ 子節點', 'siftdown：讓節點跟比較大的小孩交換往下沉', '建 heap：從最後一個內部節點往前 siftdown，Θ(n)', '反覆把樹根（最大）換到最後再 siftdown', 'W(n) ≈ 2n lg n，<b>in-place</b>，最差也是 Θ(n lg n)']) },
-    { t: '排序的下限：決策樹', h: ul(['比較式排序都可以畫成決策樹，葉子 = 一種排列', 'n 個元素有 n! 種排列 → 至少 n! 個葉子', '二元樹高度 ≥ ⌈lg n!⌉ ≈ n lg n − 1.45n', '所以最差和平均都 <b>Ω(n lg n)</b>', '合併排序、堆積排序已經是最佳']) },
-    { t: '基數排序 Radix Sort', wide: 1, h: ul(['不用比較，所以不受 Ω(n lg n) 限制', '從最低位數開始，每一位分到 0~9 號桶再收回（要穩定）', '時間 <b>Θ(d·n)</b>，d 是位數', '跟 Ch 0 的桶子排序是同一家族']) },
+    { t: '計算複雜度是什麼<span class="en">Computational Complexity</span>', h: ul(['研究「所有解決某問題的演算法」的效率下限<span class="en">lower bound</span>', '交換排序<span class="en">exchange sort</span> n² → 插入排序<span class="en">insertion sort</span> n² → 合併排序<span class="en">mergesort</span> n lg n', '問：能不能比 n lg n 更好？', '答：只用「比較」的話不行，下限 <b>Ω(n lg n)</b>']) },
+    { t: '插入排序 vs 選擇排序<span class="en">Insertion Sort vs. Selection Sort</span>', h: ul(['插入：W(n) = n(n−1)/2，A(n) ≈ n²/4，已排好時 n − 1', '選擇：<span class="en">selection sort</span>比較固定 n(n−1)/2，但交換只要 <b>n − 1</b> 次', '交換排序：比較 n(n−1)/2，交換最差也 n(n−1)/2', '記錄<span class="en">record</span>很大（搬移成本高）時選擇排序比較好']) },
+    { t: '每次比較最多消除一個逆序<span class="en">Lower Bounds for Removing Inversions</span>', h: ul(['逆序 inversion：i &lt; j 但 a[i] > a[j]', '最多 n(n−1)/2 個逆序，平均 n(n−1)/4', '每次比較只交換相鄰元素<span class="en">adjacent elements</span>的演算法，至少要 <b>n(n−1)/4</b> 次', '所以要更快，必須一次消除多個逆序（例如合併、快速排序）']) },
+    { t: '排序特性<span class="en">In-place and Stable Sorting</span>', h: ul(['<b>in-place</b>：只用常數額外空間<span class="en">extra space</span>（插入、選擇、堆積、快速）', '<b>穩定 stable</b>：相同 key 保持原本順序（插入、合併、基數）', '合併排序要 Θ(n) 額外空間', '快速排序要 Θ(lg n) 的遞迴堆疊']) },
+    { t: '堆積排序 Heapsort', h: ul(['heap：完全二元樹<span class="en">complete binary tree</span>，父節點<span class="en">parent</span> ≥ 子節點', 'siftdown：讓節點跟比較大的小孩交換往下沉', '建 heap：從最後一個內部節點<span class="en">internal node</span>往前 siftdown，Θ(n)', '反覆把樹根<span class="en">root</span>（最大）換到最後再 siftdown', 'W(n) ≈ 2n lg n，<b>in-place</b>，最差也是 Θ(n lg n)']) },
+    { t: '排序的下限：決策樹<span class="en">Decision Trees for Sorting</span>', h: ul(['比較式排序都可以畫成決策樹<span class="en">decision tree</span>，葉子<span class="en">leaf</span> = 一種排列<span class="en">permutation</span>', 'n 個元素有 n! 種排列 → 至少 n! 個葉子', '二元樹高度<span class="en">height</span> ≥ ⌈lg n!⌉ ≈ n lg n − 1.45n', '所以最差和平均都 <b>Ω(n lg n)</b>', '合併排序、堆積排序已經是最佳']) },
+    { t: '基數排序 Radix Sort', wide: 1, h: ul(['不用比較，所以不受 Ω(n lg n) 限制', '從最低位數<span class="en">number of digits</span><span class="en">least significant digit</span>開始，每一位分到 0~9 號桶再收回（要穩定）', '時間 <b>Θ(d·n)</b>，d 是位數', '跟 Ch 0 的桶子排序是同一家族']) },
   ],
   viz: [Z.sortlab],
   quiz: [
@@ -320,12 +320,12 @@ App.add({
   sum: '搜尋的下限、內插搜尋、各種搜尋樹、雜湊，還有找最大最小與第 k 小的選拔問題',
   tags: ['內插搜尋', 'BST', 'AVL', 'B-tree', '2-3 tree', '雜湊', '選拔問題'],
   notes: [
-    { t: '搜尋的下限', h: ul(['只用比較的搜尋，最差至少 <b>⌊lg n⌋ + 1</b> 次（決策樹論證）', '平均也至少約 lg n', '二元搜尋已經是最佳', '要更快就要用比較以外的資訊（內插、雜湊）']) },
-    { t: '內插搜尋', h: fm(`mid = low + ⌊ (x − S[low]) / (S[high] − S[low]) × (high − low) ⌋`) + ul(['像翻字典：找 "Z" 會直接翻到後面', '資料平均分布時平均 <b>lg(lg n)</b>', '最差（很不平均）退化成 n', '強健內插搜尋：gap = ⌊(high − low + 1)<sup>1/2</sup>⌋，把 mid 限制在範圍內 → 最差 (lg n)²']) },
-    { t: '二元搜尋樹 BST', h: ul(['插入：比較走到空位放下', '刪除：葉子直接刪；一個小孩讓小孩接上；兩個小孩用中序後繼取代', '平均深度 ≈ 1.38 lg n', '照順序插入會變成一條鏈，最差 Θ(n)', '→ 需要平衡樹']) },
-    { t: '平衡搜尋樹', h: ul(['<b>AVL</b>：每個節點左右子樹高度差 ≤ 1，用旋轉（LL、RR、LR、RL）維持', '<b>m-way 搜尋樹</b>：每個節點最多 m − 1 個 key、m 個小孩', '<b>B-tree</b>：所有葉子同一層，節點至少半滿，適合硬碟', '<b>2-3 tree</b>：階數 3 的 B-tree，節點有 1 或 2 個 key；滿了就分裂、中間的往上推', '搜尋、插入、刪除都 Θ(lg n)']) },
-    { t: '雜湊 Hashing', h: ul(['h(key) = key mod m，直接算出位置', '碰撞 collision：兩個 key 算出同一格', '開放定址（線性探測）或鏈結法 chaining', '負載因子 α = n/m 小時平均 Θ(1)', '最差全部撞在一起 Θ(n)']) },
-    { t: '選拔問題 Selection', h: ul(['找最大：n − 1 次，已最佳', '同時找最大最小：兩兩一組先比，<b>⌈3n/2⌉ − 2</b> 次', '找次大：錦標賽，冠軍打敗的 ⌈lg n⌉ 人中找最大 → n + ⌈lg n⌉ − 2', '找第 k 小：用 partition，平均 Θ(n)、最差 Θ(n²)', '中位數的中位數：每 5 個一組找中位數，再遞迴找中位數的中位數當 pivot → 最差 <b>Θ(n)</b>']) },
+    { t: '搜尋的下限<span class="en">Lower Bounds for Searching</span>', h: ul(['只用比較的搜尋，最差至少 <b>⌊lg n⌋ + 1</b> 次（決策樹<span class="en">decision tree</span>論證）', '平均也至少約 lg n', '二元搜尋已經是最佳', '要更快就要用比較以外的資訊（內插、<span class="en">interpolation</span>雜湊<span class="en">hashing</span>）']) },
+    { t: '內插搜尋<span class="en">Interpolation Search</span>', h: fm(`mid = low + ⌊ (x − S[low]) / (S[high] − S[low]) × (high − low) ⌋`) + ul(['像翻字典：找 "Z" 會直接翻到後面', '資料平均分布<span class="en">uniformly distributed</span>時平均 <b>lg(lg n)</b>', '最差（很不平均）退化成 n', '強健內插搜尋<span class="en">robust interpolation search</span>：gap = ⌊(high − low + 1)<sup>1/2</sup>⌋，把 mid 限制在範圍內 → 最差 (lg n)²']) },
+    { t: '二元搜尋樹 BST', h: ul(['插入：<span class="en">insertion</span>比較走到空位放下', '刪除：<span class="en">deletion</span>葉子直接刪；一個小孩讓小孩接上；兩個小孩用中序後繼<span class="en">inorder successor</span>取代', '平均深度<span class="en">average depth</span> ≈ 1.38 lg n', '照順序插入會變成一條鏈，最差 Θ(n)', '→ 需要平衡樹<span class="en">balanced tree</span>']) },
+    { t: '平衡搜尋樹<span class="en">Balanced Search Trees</span>', h: ul(['<b>AVL</b>：每個節點左右子樹高度差 ≤ 1，用旋轉<span class="en">rotation</span>（LL、RR、LR、RL）維持', '<b>m-way 搜尋樹</b>：每個節點最多 m − 1 個 key、m 個小孩', '<b>B-tree</b>：所有葉子同一層，節點至少半滿，適合硬碟', '<b>2-3 tree</b>：階數 3 的 B-tree，節點有 1 或 2 個 key；滿了就分裂<span class="en">split</span>、中間的往上推', '搜尋、插入、刪除都 Θ(lg n)']) },
+    { t: '雜湊 Hashing', h: ul(['h(key) = key mod m，直接算出位置', '碰撞 collision：兩個 key 算出同一格', '開放定址<span class="en">open addressing</span>（線性探測<span class="en">linear probing</span>）或鏈結法 chaining', '負載因子<span class="en">load factor</span> α = n/m 小時平均 Θ(1)', '最差全部撞在一起 Θ(n)']) },
+    { t: '選拔問題 Selection', h: ul(['找最大：n − 1 次，已最佳', '同時找最大最小：兩兩一組先比，<b>⌈3n/2⌉ − 2</b> 次', '找次大<span class="en">second largest</span>：錦標賽<span class="en">tournament</span>，冠軍打敗的 ⌈lg n⌉ 人中找最大 → n + ⌈lg n⌉ − 2', '找第 k 小<span class="en">k-th smallest</span>：用 partition，平均 Θ(n)、最差 Θ(n²)', '中位數的中位數<span class="en">median of medians</span>：每 5 個一組找中位數，再遞迴找中位數的中位數當 pivot → 最差 <b>Θ(n)</b>']) },
   ],
   viz: [Z.interp, Z.bst, Z.hash, Z.select, Z.pipeline],
   quiz: [
@@ -349,12 +349,12 @@ App.add({
   sum: '有些問題目前找不到多項式時間的解法：P、NP、NP-complete、NP-hard，以及怎麼用近似演算法應付',
   tags: ['P', 'NP', 'NP-complete', 'NP-hard', 'CNF-SAT', '近似演算法', '裝箱'],
   notes: [
-    { t: 'Intractable 難解', h: ul(['多項式時間演算法：W(n) ∈ O(p(n))，p 是多項式', '如果沒有任何多項式時間演算法能解，就叫 <b>intractable</b>', '注意輸入大小要用「位元數」算：0-1 背包 DP 的 Θ(nW) 對 lg W 是指數 → pseudo-polynomial']) },
-    { t: '三類問題', h: ul(['① 已經有多項式演算法：排序、搜尋、最短路徑、MST', '② 已證明是 intractable：例如要輸出指數多個答案的問題、某些不可判定問題', '③ <b>沒證明 intractable，但也沒人找到多項式演算法</b>：0-1 背包、TSP、Sum-of-Subsets、m 著色、漢米爾頓迴路…', 'NP 理論就是在研究第 ③ 類']) },
-    { t: 'P 和 NP', h: ul(['只看決策問題 decision problem（答案 yes / no）', '<b>P</b>：多項式時間可以<b>解</b>的', '<b>NP</b>：給一個猜測的答案，多項式時間可以<b>驗證</b>的（nondeterministic polynomial）', 'P ⊆ NP；P = NP？是最有名的未解問題']) },
-    { t: 'NP-complete 與 NP-hard', h: ul(['多項式時間轉換（reduction）A ∝ B：能解 B 就能解 A', '<b>NP-complete</b>：在 NP 裡，而且所有 NP 問題都能轉換成它', '<b>Cook 定理</b>：CNF-Satisfiability 是 NP-complete（第一個）', '<b>NP-hard</b>：所有 NP 問題都能轉換成它，但它本身不一定在 NP（例如最佳化版的 TSP）', '只要任一個 NP-complete 有多項式解，P = NP']) },
-    { t: '怎麼應付 NP-hard', h: ul(['回溯、分支界限：最差指數，但實際常常可以', '<b>近似演算法</b>：保證離最佳解不遠', 'TSP（滿足三角不等式）：MST 前序走訪 ≤ 2·最佳；Christofides 1.5 倍', '<b>裝箱 Bin-Packing</b>：First Fit Decreasing 是簡單又好的近似']) },
-    { t: 'P / NP 關係圖', h: `<svg viewBox="0 0 320 190" width="100%" style="max-width:360px;display:block;margin:auto"><ellipse cx="150" cy="100" rx="140" ry="82" fill="#ff9e640f" stroke="var(--peach)"/><text x="40" y="40" fill="var(--peach)" font-size="14" font-weight="700">NP</text><ellipse cx="100" cy="110" rx="62" ry="45" fill="#9ece6a1a" stroke="var(--ok)"/><text x="100" y="114" fill="var(--ok)" font-size="13" text-anchor="middle" font-weight="700">P</text><ellipse cx="225" cy="105" rx="52" ry="38" fill="#f7768e1a" stroke="var(--bad)"/><text x="225" y="100" fill="var(--bad)" font-size="12" text-anchor="middle" font-weight="700">NP-</text><text x="225" y="116" fill="var(--bad)" font-size="12" text-anchor="middle" font-weight="700">complete</text></svg><p class="note-src">假設 P ≠ NP 時一般畫成這樣；NP-hard 包含 NP-complete 而且可以超出 NP</p>` },
+    { t: 'Intractable 難解', h: ul(['多項式時間演算法<span class="en">polynomial-time algorithm</span>：W(n) ∈ O(p(n))，p 是多項式', '如果沒有任何多項式時間演算法能解，就叫 <b>intractable</b>', '注意輸入大小要用「位元數<span class="en">number of bits</span>」算：0-1 背包 DP 的 Θ(nW) 對 lg W 是指數<span class="en">exponential</span> → pseudo-polynomial']) },
+    { t: '三類問題<span class="en">Three General Categories of Problems</span>', h: ul(['① 已經有多項式演算法：排序、搜尋、最短路徑、MST', '② 已證明是 intractable：例如要輸出指數多個答案的問題、某些不可判定<span class="en">undecidable</span>問題', '③ <b>沒證明 intractable，但也沒人找到多項式演算法</b>：0-1 背包、TSP、Sum-of-Subsets、m 著色、漢米爾頓迴路…', 'NP 理論就是在研究第 ③ 類']) },
+    { t: 'P 和 NP<span class="en">The Sets P and NP</span>', h: ul(['只看決策問題 decision problem（答案 yes / no）', '<b>P</b>：多項式時間可以<b>解</b>的', '<b>NP</b>：給一個猜測的答案，多項式時間可以<b>驗證<span class="en">verify</span></b>的（nondeterministic polynomial）', 'P ⊆ NP；P = NP？是最有名的未解問題<span class="en">open problem</span>']) },
+    { t: 'NP-complete 與 NP-hard', h: ul(['多項式時間轉換（reduction）A ∝ B：能解 B 就能解 A', '<b>NP-complete</b>：在 NP 裡，而且所有 NP 問題都能轉換成它', '<b>Cook 定理<span class="en">Cook&#39;s theorem</span></b>：CNF-Satisfiability 是 NP-complete（第一個）', '<b>NP-hard</b>：所有 NP 問題都能轉換成它，但它本身不一定在 NP（例如最佳化版<span class="en">optimization version</span>的 TSP）', '只要任一個 NP-complete 有多項式解，P = NP']) },
+    { t: '怎麼應付 NP-hard<span class="en">Handling NP-Hard Problems</span>', h: ul(['回溯、分支界限：最差指數，但實際常常可以', '<b>近似演算法</b><span class="en">approximation algorithm</span>：保證離最佳解不遠', 'TSP（滿足三角不等式<span class="en">triangle inequality</span>）：MST 前序走訪<span class="en">preorder traversal</span> ≤ 2·最佳；Christofides 1.5 倍', '<b>裝箱 Bin-Packing</b>：First Fit Decreasing 是簡單又好的近似']) },
+    { t: 'P / NP 關係圖<span class="en">P and NP Diagram</span>', h: `<svg viewBox="0 0 320 190" width="100%" style="max-width:360px;display:block;margin:auto"><ellipse cx="150" cy="100" rx="140" ry="82" fill="#ff9e640f" stroke="var(--peach)"/><text x="40" y="40" fill="var(--peach)" font-size="14" font-weight="700">NP</text><ellipse cx="100" cy="110" rx="62" ry="45" fill="#9ece6a1a" stroke="var(--ok)"/><text x="100" y="114" fill="var(--ok)" font-size="13" text-anchor="middle" font-weight="700">P</text><ellipse cx="225" cy="105" rx="52" ry="38" fill="#f7768e1a" stroke="var(--bad)"/><text x="225" y="100" fill="var(--bad)" font-size="12" text-anchor="middle" font-weight="700">NP-</text><text x="225" y="116" fill="var(--bad)" font-size="12" text-anchor="middle" font-weight="700">complete</text></svg><p class="note-src">假設 P ≠ NP 時一般畫成這樣；NP-hard 包含 NP-complete 而且可以超出 NP</p>` },
   ],
   viz: [Z.tspapprox, Z.binpack],
   quiz: [
@@ -373,12 +373,12 @@ App.add({
   sum: '圖論基本名詞、最大流 Ford-Fulkerson、二分圖匹配，以及著色在排課、化學品存放上的應用',
   tags: ['圖論', '最大流', 'Ford-Fulkerson', '二分匹配', '著色', 'L(2,1)-labeling'],
   notes: [
-    { t: '圖論起源與名詞', h: ul(['1736 年柯尼斯堡七橋問題，Euler 證明不可能', '<b>尤拉循環</b>：每個點的 degree 都是偶數', '無向圖 (u, v)、有向圖 &lt;u, v&gt;、multigraph', 'complete graph：任兩點都相鄰，n(n−1)/2 條邊', 'adjacent 相鄰、incident 附著、subgraph 子圖']) },
-    { t: '連通與分支度', h: ul(['connected：任兩點都有路徑', 'connected component：最大的連通子圖', 'strongly connected：有向圖中任兩點互相可達', 'degree d(v)；有向圖分 in-degree、out-degree', '表示法：鄰接矩陣、鄰接串列；走訪：BFS、DFS']) },
-    { t: 'Flow network', h: ul(['有向圖，每條邊有非負整數容量 c<sub>e</sub>', '一個源點 s、一個匯點 t', '容量限制：0 ≤ f(e) ≤ c<sub>e</sub>', '流量守恆：除了 s、t，流進 = 流出', 'v(f) = 從 s 流出的總量；最大流問題就是讓 v(f) 最大']) },
-    { t: 'Residual graph 與 Ford-Fulkerson', h: ul(['正向邊：f(e) &lt; c<sub>e</sub> 時，剩 c<sub>e</sub> − f(e)', '反向邊：f(e) > 0 時，可以退回 f(e)', '增廣路徑：residual graph 上 s 到 t 的路徑', '沿路推瓶頸容量，重複到找不到路徑', '<b>Max-flow = Min-cut</b>；整數容量時 O(m·C)']) },
-    { t: '二分圖匹配', h: ul(['bipartite graph：點分兩群，邊只連在兩群之間', 'matching：沒有共用端點的邊集合', '加 s 連左邊、右邊連 t，每條邊容量 1 → 最大流 = 最大匹配', '應用：工作分派、配對']) },
-    { t: '著色的應用', h: ul(['<b>化學品存放</b>：不能放一起的化學品連邊，顏色 = 倉庫', '<b>排課問題</b>：同一個學生要修的課連邊，顏色 = 時段', '<b>L(2,1)-labeling</b>：相鄰點標號差 ≥ 2、距離 2 的點差 ≥ 1，用在無線電頻率分配', '中國象棋棋盤、Ranking 也可以用圖來建模']) },
+    { t: '圖論起源與名詞<span class="en">Graph Terminology</span>', h: ul(['1736 年柯尼斯堡七橋問題<span class="en">Seven Bridges of Königsberg</span>，Euler 證明不可能', '<b>尤拉循環<span class="en">Euler circuit</span></b>：每個點的 degree 都是偶數', '無向圖<span class="en">undirected graph</span> (u, v)、有向圖<span class="en">directed graph</span> &lt;u, v&gt;、multigraph', 'complete graph：任兩點都相鄰，n(n−1)/2 條邊', 'adjacent 相鄰、incident 附著、subgraph 子圖']) },
+    { t: '連通與分支度<span class="en">Connectivity and Degree</span>', h: ul(['connected：任兩點都有路徑', 'connected component：最大的連通子圖', 'strongly connected：有向圖中任兩點互相可達', 'degree d(v)；有向圖分 in-degree、out-degree', '表示法：鄰接矩陣<span class="en">adjacency matrix</span>、鄰接串列<span class="en">adjacency list</span>；走訪：BFS、DFS']) },
+    { t: 'Flow network', h: ul(['有向圖，每條邊有非負整數容量<span class="en">capacity</span> c<sub>e</sub>', '一個源點<span class="en">source</span> s、一個匯點<span class="en">sink</span> t', '容量限制<span class="en">capacity constraint</span>：0 ≤ f(e) ≤ c<sub>e</sub>', '流量守恆<span class="en">flow conservation</span>：除了 s、t，流進 = 流出', 'v(f) = 從 s 流出的總量；最大流問題<span class="en">maximum flow problem</span>就是讓 v(f) 最大']) },
+    { t: 'Residual graph 與 Ford-Fulkerson', h: ul(['正向邊<span class="en">forward edge</span>：f(e) &lt; c<sub>e</sub> 時，剩 c<sub>e</sub> − f(e)', '反向邊<span class="en">backward edge</span>：f(e) > 0 時，可以退回 f(e)', '增廣路徑<span class="en">augmenting path</span>：residual graph 上 s 到 t 的路徑', '沿路推瓶頸容量<span class="en">bottleneck capacity</span>，重複到找不到路徑', '<b>Max-flow = Min-cut</b>；整數容量時 O(m·C)']) },
+    { t: '二分圖匹配<span class="en">Bipartite Matching</span>', h: ul(['bipartite graph：點分兩群，邊只連在兩群之間', 'matching：沒有共用端點的邊集合', '加 s 連左邊、右邊連 t，每條邊容量 1 → 最大流 = 最大匹配', '應用：工作分派<span class="en">job assignment</span>、配對']) },
+    { t: '著色的應用<span class="en">Applications of Graph Coloring</span>', h: ul(['<b>化學品存放</b>：不能放一起的化學品連邊，顏色 = 倉庫', '<b>排課問題<span class="en">course scheduling</span></b>：同一個學生要修的課連邊，顏色 = 時段', '<b>L(2,1)-labeling</b>：相鄰點標號差 ≥ 2、距離 2 的點差 ≥ 1，用在無線電頻率分配<span class="en">radio frequency assignment</span>', '中國象棋棋盤、Ranking 也可以用圖來建模']) },
   ],
   viz: [Z.maxflow, Z.matching, el => Z.coloring(el, { title: '排課問題：用著色排時段', desc: '同一個學生會修的兩門課連一條邊，顏色就是時段；試著把 m 改成 2 看看排不排得下', g: '演算法 作業系統\n演算法 計算機網路\n作業系統 資料庫\n計算機網路 資料庫\n演算法 機率\n機率 資料庫', m: '3' })],
   quiz: [
