@@ -195,20 +195,20 @@ V.bigint = el => Widget(el, {
   run(f) {
     const u = BigInt(F(f, 'u').replace(/\D/g, '') || '0'), v = BigInt(F(f, 'v').replace(/\D/g, '') || '0');
     const n = Math.max(u.toString().length, v.toString().length), m = Math.floor(n / 2), P = 10n ** BigInt(m);
-    const x = u / P, y = u % P, w = v / P, z = v % P, p = x * w, q = y * z, r = (x + y) * (w + z), mid = r - p - q;
+    const x = u / P, y = u % P, w = v / P, z = v % P, xw = x * w, yz = y * z, r = (x + y) * (w + z), mid = r - xw - yz;
     return {
       html: `<div class="formula">n = ${n} 位，m = ⌊n/2⌋ = ${m}
 u = ${x} × 10^${m} + ${y}     → x = ${x}, y = ${y}
 v = ${w} × 10^${m} + ${z}     → w = ${w}, z = ${z}
 
-p = x·w = ${p}
-q = y·z = ${q}
+x·w = ${xw}
+y·z = ${yz}
 r = (x+y)(w+z) = ${x + y} × ${w + z} = ${r}
-xz + yw = r − p − q = ${mid}
+xz + yw = r − xw − yz = ${mid}
 
-u·v = p × 10^${2 * m} + (r − p − q) × 10^${m} + q
-    = ${p * P * P + mid * P + q}</div>`,
-      msg: `驗算：${u} × ${v} = <b>${u * v}</b> ${u * v === p * P * P + mid * P + q ? '✅' : '❌'}　只用了 3 次乘法 → W(n) ∈ Θ(n<sup>lg 3</sup>) ≈ Θ(n<sup>1.58</sup>)，比 4 次的 Θ(n²) 好`
+u·v = xw × 10^${2 * m} + (r − xw − yz) × 10^${m} + yz
+    = ${xw * P * P + mid * P + yz}</div>`,
+      msg: `驗算：${u} × ${v} = <b>${u * v}</b> ${u * v === xw * P * P + mid * P + yz ? '✅' : '❌'}　只用了 3 次乘法 → W(n) ∈ Θ(n<sup>lg 3</sup>) ≈ Θ(n<sup>1.58</sup>)，比 4 次的 Θ(n²) 好`
     };
   }
 });
