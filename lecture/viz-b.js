@@ -41,13 +41,14 @@ VB.binom = el => Player(el, {
 // Dijkstra（Ch3 投影片 + Ch4 貪婪版共用）
 VB.dijkstra = el => Player(el, {
   title: 'Dijkstra 單一起點最短路徑',
-  desc: '每次從「還沒決定」的點挑 Dist 最小的，把它定下來，再用它去更新鄰居：Dist[w] = min(Dist[w], Dist[i] + Cost[i][w])',
+  desc: '每回合分兩步：① 從還沒決定的點挑 Dist 最小的 i，鎖定它　② 用 i 更新鄰居：Dist[w] = min(Dist[w], Dist[i] + Cost[i][w])',
   inputs: edgeTxt(G7) + fld('起點', 's', 'v0', { w: 90, im: 'text' }) + fld('有向？', 'dir', '0', { sel: [['0', '無向'], ['1', '有向']] }),
   legend: '<span><i style="border-color:var(--ok);background:var(--ok)"></i>已決定</span><span><i style="border-color:var(--peach);background:var(--peach)"></i>這回合挑到的</span><span>點下方數字 = Dist</span>',
   build(f) {
     const G = mkGraph(F(f, 'g')), dir = F(f, 'dir') === '1', s = F(f, 's').trim(); if (!G.ids.includes(s)) throw Error('起點不在圖裡');
     const dist = {}, prior = {}, dec = {}, fr = [];
     G.ids.forEach(v => { dist[v] = INF; prior[v] = '-'; dec[v] = 0; }); dist[s] = 0; prior[s] = s;
+    const neg = G.E.some(e => e.w < 0);
     const adj = (u) => G.E.flatMap(e => e.u === u ? [[e.v, e.w]] : (!dir && e.v === u ? [[e.u, e.w]] : []));
     const tbl = (hi) => table(['', ...G.ids], [['Dist', ...G.ids.map(v => dist[v])], ['Prior', ...G.ids.map(v => prior[v])], ['Decided', ...G.ids.map(v => dec[v])]], (i, j) => G.ids[j - 1] === hi ? 'hl' : dec[G.ids[j - 1]] ? 'ok' : '', 'grid');
     const pic = (cur, upd = []) => drawG(G, id => id === cur ? 'hl' : dec[id] ? 'ok' : '', e => upd.some(([a, b]) => (e.u === a && e.v === b) || (!dir && e.u === b && e.v === a)) ? 'hl' : ((prior[e.v] === e.u && dec[e.v]) || (!dir && prior[e.u] === e.v && dec[e.u])) ? 'ok' : '', Object.fromEntries(G.ids.map(v => [v, fmt(dist[v])])), dir) + tbl(cur);
@@ -55,9 +56,18 @@ VB.dijkstra = el => Player(el, {
     for (let r = 0; r < G.ids.length; r++) {
       let i = null; G.ids.forEach(v => { if (!dec[v] && (i === null || dist[v] < dist[i])) i = v; });
       if (i === null || dist[i] === INF) break;
-      dec[i] = 1; const ups = [], notes = [];
-      adj(i).forEach(([w, c]) => { if (!dec[w]) { const nd = dist[i] + c; notes.push(`Dist[${w}] = min{${fmt(dist[w])}, ${dist[i]} + ${c}} = ${fmt(Math.min(dist[w], nd))}`); if (nd < dist[w]) { dist[w] = nd; prior[w] = i; ups.push([i, w]); } } });
-      fr.push({ html: pic(i, ups), msg: `挑 Dist 最小的 <b>${i}</b>（${dist[i]}），設為已決定${notes.length ? '<br><span class="mono">' + notes.join('<br>') + '</span>' : '，沒有可以更新的鄰居'}` });
+      // 步驟①：列出候選、挑最小、說明為什麼可以鎖定
+      const cand = G.ids.filter(v => !dec[v]), rest = cand.filter(v => v !== i && dist[v] !== INF), x = rest.length ? rest.reduce((a, b) => dist[b] < dist[a] ? b : a) : null;
+      const why = i === s ? `起點到自己的距離就是 0，不可能更短`
+        : neg ? `⚠ 圖裡有負的權重，繞路可能反而變短，這裡鎖定不一定正確，Dijkstra 不能用在這種圖`
+        : x === null ? `${cand.length === 1 ? '只剩這個點還沒決定' : '其他還沒決定的點都還走不到'}，沒有別的路可以繞，所以 ${dist[i]} 不會再變小`
+        : `只經過已決定的點的路，Dist 都算過了。想走別條路到 ${i}，一定要先經過另一個還沒決定的點，其中最近的 ${x} 就要 ${dist[x]}，${dist[x] === dist[i] ? '沒有比' : '已經比'} ${dist[i]} ${dist[x] === dist[i] ? '小' : '大'}，再繞過來不會更短`;
+      dec[i] = 1;
+      fr.push({ html: pic(i), msg: `<b>第 ${r + 1} 回合　① 挑最小的</b><br><span class="mono">還沒決定：${cand.map(v => `${v}=${fmt(dist[v])}`).join('、')}</span><br>最小的是 <b>${i}</b>（${dist[i]}）→ 鎖定，Decided[${i}] = 1<br><b>為什麼可以鎖定？</b>${why}` });
+      // 步驟②：多了 i 可以經過，逐一更新鄰居
+      const ups = [], notes = [];
+      adj(i).forEach(([w, c]) => { if (!dec[w]) { const nd = dist[i] + c, old = dist[w]; notes.push(`${w}：原本 ${fmt(old)}，經過 ${i} 是 ${dist[i]} + ${c} = ${nd} → ${nd < old ? `比較短，改成 ${nd}，Prior[${w}] = ${i}` : '沒有比較短，不改'}`); if (nd < old) { dist[w] = nd; prior[w] = i; ups.push([i, w]); } } });
+      fr.push({ html: pic(i, ups), msg: `<b>第 ${r + 1} 回合　② 用 ${i} 更新鄰居</b><br>${notes.length ? `現在可以經過 ${i} 了，看看會不會比較近<br><span class="mono">${notes.join('<br>')}</span>` : `${i} 沒有還沒決定的鄰居，不用更新`}` });
     }
     const path = v => { const p = []; let x = v, g = 0; while (x !== s && prior[x] !== '-' && g++ < 50) { p.push(x); x = prior[x]; } return prior[v] === '-' ? '無法到達' : [s, ...p.reverse()].join(' → '); };
     fr.push({ html: pic(), msg: `完成！<br><span class="mono">${G.ids.filter(v => v !== s).map(v => `${v}: ${fmt(dist[v])}　(${path(v)})`).join('<br>')}</span><br>兩層迴圈各 n − 1 次 → <b>Θ(n²)</b>` });
