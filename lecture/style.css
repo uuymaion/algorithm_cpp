@@ -140,6 +140,11 @@ table.t th{color:var(--dim);font-weight:500;font-size:13px}
 table.t td.hl{background:#4a2f17;color:#ffcf9e;font-weight:600}
 table.t td.ok{color:var(--ok);font-weight:600}
 table.t td.dim{color:var(--faint)}
+/* 連續矩陣相乘：取用的數字上色 */
+table.t td.use{background:#bb9af730;color:var(--lilac);font-weight:600}
+.dim-h{font-family:var(--mono);white-space:nowrap}
+.dim-h i{font-style:normal;color:var(--text);border:1px solid var(--line2);border-radius:4px;padding:1px 5px;margin:0 5px}
+b.cml,.msg b.cml{color:var(--cyan)} b.cmk,.msg b.cmk{color:var(--ok)} b.cmr,.msg b.cmr{color:var(--bad)} b.cmu,.msg b.cmu{color:var(--lilac)}
 table.grid td{font-family:var(--mono);min-width:42px;border:1px solid var(--line)}
 table.grid th{border:1px solid var(--line)}
 

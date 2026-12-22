@@ -100,23 +100,33 @@ VB.floyd = el => Player(el, {
 // 連續矩陣相乘
 VB.chain = el => Player(el, {
   title: '連續矩陣相乘：最少乘法次數',
-  desc: 'A_i 是 d_{i−1} × d_i。M[i][j] = min over i ≤ k < j { M[i][k] + M[k+1][j] + d_{i−1}·d_k·d_j }，一條對角線一條對角線填',
+  desc: 'M[i][j] = A_i 乘到 A_j 最少要幾次。最上排 5 [1] 2 代表 A1 是 5×2。每個切點 k 都試：左邊 M[i][k] + 右邊 M[k+1][j] + 合併 d(i−1)×d(k)×d(j)，取最小的，一條斜線一條斜線填',
+  legend: '<span><i style="border-color:var(--orange);background:var(--orange)"></i>正在算的格子</span><span><i style="border-color:var(--lilac);background:var(--lilac)"></i>查表用到的左邊、右邊</span><span><i style="border-color:var(--cyan);background:var(--cyan)"></i>d(i−1) 最左邊</span><span><i style="border-color:var(--ok);background:var(--ok)"></i>d(k) 切的位置</span><span><i style="border-color:var(--bad);background:var(--bad)"></i>d(j) 最右邊</span><span>格子寫 次數/最佳的 k</span>',
   inputs: fld('d₀ d₁ … dₙ', 'd', '5 2 3 4 6 7 8', { grow: 1 }),
   rand: f => f.d.value = randArr(6, 2, 12).join(' '),
   build(f) {
     const d = nums(F(f, 'd')), n = d.length - 1; if (n < 2 || n > 9) throw Error('請給 3 ~ 10 個維度');
     const M = Array.from({ length: n + 1 }, () => Array(n + 1).fill(null)), P = Array.from({ length: n + 1 }, () => Array(n + 1).fill(null)), fr = [];
     for (let i = 1; i <= n; i++) M[i][i] = 0;
-    const draw = (hi) => table(['', ...Array.from({ length: n }, (_, j) => j + 1)], Array.from({ length: n }, (_, i) => [i + 1, ...Array.from({ length: n }, (_, j) => M[i + 1][j + 1] === null ? '' : (P[i + 1][j + 1] ? `${M[i + 1][j + 1]}/${P[i + 1][j + 1]}` : M[i + 1][j + 1]))]), (i, j) => hi && i + 1 === hi[0] && j === hi[1] ? 'hl' : (j < i + 1 ? 'dim' : ''), 'grid');
-    fr.push({ html: draw(), msg: `${n} 個矩陣：${Array.from({ length: n }, (_, i) => `A${i + 1}(${d[i]}×${d[i + 1]})`).join(' ')}<br>對角線 M[i][i] = 0` });
+    const c = (cls, v) => `<b class="${cls}">${v}</b>`;
+    // 最上排：左邊的列數 [矩陣編號] 右邊的行數，用到的數字上色
+    const head = (i, k, j) => Array.from({ length: n }, (_, x) => { const m = x + 1;
+      const L = m === i ? c('cml', d[m - 1]) : m === k + 1 ? c('cmk', d[m - 1]) : d[m - 1], R = m === j ? c('cmr', d[m]) : m === k ? c('cmk', d[m]) : d[m];
+      return `<span class="dim-h">${L}<i>${m}</i>${R}</span>`; });
+    const draw = (i, k, j) => table(['', ...head(i, k, j)], Array.from({ length: n }, (_, r) => [r + 1, ...Array.from({ length: n }, (_, q) => M[r + 1][q + 1] === null ? '' : (P[r + 1][q + 1] ? `${M[r + 1][q + 1]}/${P[r + 1][q + 1]}` : M[r + 1][q + 1]))]), (r, q) => { r++; return r === i && q === j ? 'hl' : i && ((r === i && q === k) || (r === k + 1 && q === j)) ? 'use' : q < r ? 'dim' : ''; }, 'grid');
+    const A = (i, j) => Array.from({ length: j - i + 1 }, (_, x) => `A${i + x}`).join(' ');
+    fr.push({ html: draw(), msg: `${n} 個矩陣：${Array.from({ length: n }, (_, i) => `A${i + 1}(${d[i]}×${d[i + 1]})`).join(' ')}<br>對角線 M[i][i] = 0，因為只有一個矩陣不用乘` });
     for (let dg = 1; dg < n; dg++) for (let i = 1; i <= n - dg; i++) {
-      const j = i + dg; let best = INF, bk = 0; const ts = [];
-      for (let k = i; k < j; k++) { const v = M[i][k] + M[k + 1][j] + d[i - 1] * d[k] * d[j]; ts.push(`k=${k}: ${M[i][k]} + ${M[k + 1][j]} + ${d[i - 1]}·${d[k]}·${d[j]} = ${v}`); if (v < best) { best = v; bk = k; } }
-      M[i][j] = best; P[i][j] = bk;
-      fr.push({ html: draw([i, j]), msg: `M[${i}][${j}]（diagonal ${dg}）<br><span class="mono">${ts.join('<br>')}</span><br>最小 = <b>${best}</b>，在 k = ${bk} 切開` });
+      const j = i + dg, ts = []; let best = INF, bk = 0;
+      for (let k = i; k < j; k++) {
+        const l = M[i][k], r = M[k + 1][j], mg = d[i - 1] * d[k] * d[j], v = l + r + mg;
+        ts.push(`k=${k}: ${l} + ${r} + ${d[i - 1]}×${d[k]}×${d[j]} = ${v}`); if (v < best) { best = v; bk = k; }
+        const last = k === j - 1; if (last) { M[i][j] = best; P[i][j] = bk; }
+        fr.push({ html: draw(i, k, j), msg: `<b>M[${i}][${j}]</b>：${A(i, j)}，切在 k = ${k} → (${A(i, k)}) ｜ (${A(k + 1, j)})<br>左邊 M[${i}][${k}] = ${c('cmu', l)}，結果是 ${c('cml', d[i - 1])}×${c('cmk', d[k])}<br>右邊 M[${k + 1}][${j}] = ${c('cmu', r)}，結果是 ${c('cmk', d[k])}×${c('cmr', d[j])}<br>合併 ${c('cml', d[i - 1])} × ${c('cmk', d[k])} × ${c('cmr', d[j])} = ${mg}<br>合計 ${c('cmu', l)} + ${c('cmu', r)} + ${mg} = <b>${v}</b>${last ? `${ts.length > 1 ? `<br><span class="mono">${ts.join('<br>')}</span>` : ''}<br>最小 = <b>${best}</b>，在 k = ${bk} 切開，填進 M[${i}][${j}]` : ''}` });
+      }
     }
     const order = (i, j) => i === j ? `A${i}` : `(${order(i, P[i][j])}${order(P[i][j] + 1, j)})`;
-    fr.push({ html: draw([1, n]), msg: `最少要 <b>${M[1][n]}</b> 次乘法，最佳順序 <b>${order(1, n)}</b>　時間 Θ(n³)` });
+    fr.push({ html: draw(1, P[1][n], n), msg: `最少要 <b>${M[1][n]}</b> 次乘法，最佳順序 <b>${order(1, n)}</b>　時間 Θ(n³)` });
     return fr;
   }
 });
