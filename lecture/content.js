@@ -153,7 +153,7 @@ c21 = m2 + m4             c22 = m1 + m3 − m2 + m6`) },
     { t: '大整數計算<span class="en">Arithmetic with Large Integers</span>', h: ul(['加減法<span class="en">addition / subtraction</span>：一個 for 迴圈，線性時間<span class="en">linear time</span>（注意進位<span class="en">carry</span>）', '乘法：u = x·10ᵐ + y、v = w·10ᵐ + z', 'uv = xw·10²ᵐ + (xz + wy)·10ᵐ + yz：4 次遞迴 → Θ(n²)', '改良：r = (x+y)(w+z)，xz + wy = r − xw − yz → <b>3 次</b> → Θ(n<sup>1.58</sup>)', '投影片提醒：中文課本這裡有錯，應為 prod(x,z) + prod(w,y)']) },
     { t: '門檻值與不適用的情況<span class="en">Determining Thresholds</span>', wide: 1, h: ul(['<b>最佳門檻值<span class="en">optimal threshold value</span></b>：實例比它小時，改用其他演算法至少一樣快 → 停止切割', '不要用 D&C 的情況 1：大小 n 被切成兩個以上大小<b>接近 n</b> 的實例 → 指數時間<span class="en">exponential time</span>（例：遞迴費氏<span class="en">recursive Fibonacci</span>）', '不要用 D&C 的情況 2：大小 n 被切成約 <b>n 個</b>大小 n/c 的實例 → n<sup>Θ(lg n)</sup>']) },
   ],
-  viz: [Z.mergesort, Z.quicksort, Z.bigint],
+  viz: [Z.mergesort, Z.quicksort, Z.strassen, Z.bigint],
   quiz: [
     { q: '合併兩個已排序陣列，大小分別是 h 和 m，最差要比較幾次？', opts: ['h + m', 'h + m − 1', 'h · m', 'max(h, m)'], a: 1, ex: '每比一次放好一個，最後一個不用比，所以 h + m − 1' },
     { q: '快速排序什麼時候會出現最差情況 Θ(n²)？（pivot 選第一個）', opts: ['資料完全隨機', '資料已經排好', '資料全部不同', 'n 是 2 的次方'], a: 1, ex: '已排序時每次 pivot 都是最小的，切成 0 和 n−1，W(n) = n(n−1)/2' },
